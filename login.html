@@ -1,0 +1,140 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login EduRokoba</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            margin: 0;
+            background: #eaf5ed;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .container {
+            background: white;
+            width: 380px;
+            max-width: 90%;
+            padding: 35px;
+            border-radius: 20px;
+            box-shadow: 0 5px 20px #00000015;
+            text-align: center;
+        }
+
+        h1 {
+            color: #176b45;
+            margin-bottom: 10px;
+        }
+
+        p {
+            color: #666;
+            line-height: 1.5;
+        }
+
+        input {
+            width: 100%;
+            padding: 14px;
+            margin: 10px 0;
+            border: 1px solid #ccc;
+            border-radius: 10px;
+            font-size: 15px;
+        }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            background: #176b45;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 15px;
+        }
+
+        button:hover {
+            background: #105234;
+        }
+
+        a {
+            color: #176b45;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .pesan {
+            color: #c0392b;
+            font-size: 14px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <h1>EDUROKOBA</h1>
+        <p>Selamat datang! Silakan masuk untuk mulai belajar.</p>
+
+        <form onsubmit="login(event)">
+            <input
+                type="text"
+                id="nama"
+                placeholder="Masukkan nama"
+                required
+            >
+
+            <input
+                type="password"
+                id="password"
+                placeholder="Masukkan password"
+                required
+            >
+
+            <button type="submit">Masuk</button>
+        </form>
+
+        <p id="pesan" class="pesan"></p>
+
+        <p>Belum punya akun?
+            <a href="daftar.html">Daftar sekarang</a>
+        </p>
+    </div>
+
+    <script>
+        function login(event) {
+            event.preventDefault();
+
+            const nama = document.getElementById("nama").value.trim();
+            const password = document.getElementById("password").value;
+
+            const akun = JSON.parse(localStorage.getItem("akunEduRokoba"));
+
+            if (!akun) {
+                document.getElementById("pesan").innerText =
+                    "Silakan daftar akun terlebih dahulu.";
+                return;
+            }
+
+            if (nama === akun.nama && password === akun.password) {
+                localStorage.setItem("penggunaEduRokoba", nama);
+                window.location.href = "index.html";
+            } else {
+                document.getElementById("pesan").innerText =
+                    "Nama atau password salah.";
+            }
+        }
+    </script>
+
+</body>
+</html>

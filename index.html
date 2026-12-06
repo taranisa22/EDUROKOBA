@@ -1,0 +1,314 @@
+```html
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EDUROKOBA - Beranda</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #f5f9f2;
+    color: #294333;
+}
+
+header {
+    background: linear-gradient(120deg, #10552d, #23834a);
+    color: white;
+    padding: 18px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.12);
+}
+
+.logo {
+    font-size: 27px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+nav {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+    padding: 10px 16px;
+    border-radius: 25px;
+    transition: 0.3s;
+}
+
+nav a:hover,
+nav a.aktif {
+    background: rgba(255,255,255,0.18);
+}
+
+/* HERO */
+
+.hero {
+    min-height: 610px;
+    padding: 55px 8%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 35px;
+    flex-wrap: wrap;
+    background:
+        radial-gradient(circle at 10% 20%, #ffffff 0, transparent 25%),
+        linear-gradient(135deg, #dff5e4, #eaf8ff);
+}
+
+.hero-text {
+    flex: 1;
+    min-width: 280px;
+}
+
+.label-hero {
+    display: inline-block;
+    background: white;
+    color: #197641;
+    padding: 11px 19px;
+    border-radius: 30px;
+    font-size: 14px;
+    font-weight: bold;
+    margin-bottom: 20px;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.05);
+}
+
+.hero-text h1 {
+    color: #10552d;
+    font-size: 43px;
+    line-height: 1.3;
+    margin-bottom: 20px;
+}
+
+.hero-text p {
+    color: #43594a;
+    font-size: 17px;
+    line-height: 1.9;
+    margin-bottom: 28px;
+    max-width: 540px;
+}
+
+.btn {
+    display: inline-block;
+    background: linear-gradient(120deg, #10552d, #23834a);
+    color: white;
+    padding: 16px 28px;
+    border-radius: 30px;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 16px;
+    box-shadow: 0 5px 15px rgba(16,85,45,0.2);
+    transition: 0.3s;
+}
+
+.btn:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 20px rgba(16,85,45,0.25);
+}
+
+/* KARAKTER */
+
+.karakter-area {
+    flex: 1;
+    min-width: 280px;
+    text-align: center;
+    padding: 15px;
+}
+
+.gambar-karakter {
+    width: 100%;
+    max-width: 440px;
+    height: auto;
+    display: block;
+    margin: auto;
+    animation: melayang 3s ease-in-out infinite;
+}
+
+.pesan-karakter {
+    max-width: 450px;
+    margin: 15px auto 0;
+    padding: 25px;
+    background: white;
+    border: 2px solid #c5e6ca;
+    border-radius: 24px;
+    box-shadow: 0 8px 22px rgba(0,0,0,0.07);
+}
+
+.pesan-karakter h2 {
+    color: #10552d;
+    font-size: 23px;
+    margin-bottom: 12px;
+}
+
+.pesan-karakter p {
+    color: #52665a;
+    font-size: 15px;
+    line-height: 1.8;
+}
+
+.slogan {
+    display: inline-block;
+    background: #e1f5e5;
+    color: #10552d;
+    padding: 11px 20px;
+    border-radius: 20px;
+    font-size: 14px;
+    font-weight: bold;
+    margin-top: 16px;
+}
+
+@keyframes melayang {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-12px);
+    }
+}
+
+/* FOOTER */
+
+footer {
+    background: #10552d;
+    color: white;
+    text-align: center;
+    padding: 25px 15px;
+    line-height: 1.8;
+}
+
+footer strong {
+    font-size: 21px;
+    letter-spacing: 2px;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 700px) {
+    header {
+        justify-content: center;
+        text-align: center;
+    }
+
+    nav {
+        justify-content: center;
+    }
+
+    .hero {
+        padding: 40px 6%;
+        text-align: center;
+    }
+
+    .hero-text h1 {
+        font-size: 31px;
+    }
+
+    .hero-text p {
+        font-size: 15px;
+    }
+
+    .karakter-area {
+        min-width: 0;
+        width: 100%;
+    }
+
+    .gambar-karakter {
+        max-width: 350px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">🌱 EDUROKOBA</div>
+
+    <nav>
+        <a href="index.html" class="aktif">Beranda</a>
+        <a href="materi.html">Materi</a>
+        <a href="kuis.html">Kuis</a>
+    </nav>
+</header>
+
+<section class="hero">
+
+    <div class="hero-text">
+
+        <div class="label-hero">
+            🌟 MEDIA BELAJAR ANAK HEBAT
+        </div>
+
+        <h1>
+            Jadi Anak Hebat,
+            Jauhi Rokok dan Narkoba!
+        </h1>
+
+        <p>
+            Halo, teman-teman hebat! 👋
+            Selamat datang di EDUROKOBA.
+            Yuk, belajar mengenali bahaya rokok dan narkoba,
+            memahami dampaknya bagi tubuh, serta mengetahui
+            cara menjaga diri agar tetap sehat.
+        </p>
+
+        <a href="materi.html" class="btn">
+            🚀 Yuk, Mulai Belajar!
+        </a>
+
+    </div>
+
+    <div class="karakter-area">
+
+        <img
+            src="karakter-anak.gif"
+            alt="Anak laki-laki dan perempuan EDUROKOBA"
+            class="gambar-karakter"
+        >
+
+        <div class="pesan-karakter">
+
+            <h2>🌟 Hai, Teman-Teman!</h2>
+
+            <p>
+                Senang sekali kalian datang ke sini!
+                Ayo belajar bersama kami.
+                Jadilah anak yang sehat, cerdas,
+                berani, dan semangat meraih cita-cita!
+            </p>
+
+            <div class="slogan">
+                💚 Anak Hebat, Hidup Sehat!
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<footer>
+    <p><strong>🌱 EDUROKOBA</strong></p>
+    <p>Media Edukasi Interaktif Bahaya Rokok dan Narkoba</p>
+    <p>© 2026 EDUROKOBA | Belajar Sehat, Masa Depan Hebat!</p>
+</footer>
+
+</body>
+</html>
+```

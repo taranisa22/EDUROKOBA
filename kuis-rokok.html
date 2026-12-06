@@ -1,0 +1,838 @@
+```html
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kuis Bahaya Rokok - EDUROKOBA</title>
+
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #f0f7ed;
+    color: #294333;
+}
+
+header {
+    background: linear-gradient(120deg, #10552d, #23834a);
+    color: white;
+    text-align: center;
+    padding: 23px;
+}
+
+header h1 { font-size: 27px; }
+header p { margin-top: 7px; }
+
+.container {
+    max-width: 800px;
+    margin: 30px auto;
+    padding: 20px;
+}
+
+.judul {
+    text-align: center;
+    color: #10552d;
+    font-size: 28px;
+    margin-bottom: 12px;
+}
+
+.pembuka {
+    text-align: center;
+    line-height: 1.7;
+    color: #617568;
+    margin-bottom: 25px;
+}
+
+.kartu {
+    background: white;
+    padding: 25px;
+    border-radius: 20px;
+    box-shadow: 0 5px 18px #00000010;
+}
+
+.info {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+    color: #23834a;
+    font-weight: bold;
+    margin-bottom: 20px;
+}
+
+.pengaturan-audio {
+    background: #f0f8f1;
+    border: 1px solid #c9dfce;
+    border-radius: 15px;
+    padding: 15px;
+    margin-bottom: 22px;
+    text-align: center;
+}
+
+.pengaturan-audio h3 {
+    color: #10552d;
+    margin-bottom: 10px;
+}
+
+.tombol-audio {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.tombol-audio button {
+    padding: 11px 17px;
+    border: none;
+    border-radius: 25px;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+#tombolMainkan {
+    background: #168044;
+    color: white;
+}
+
+#tombolMatikan {
+    background: #d9534f;
+    color: white;
+}
+
+#statusAudio {
+    margin-top: 10px;
+    font-size: 13px;
+    color: #526b58;
+}
+
+.garis {
+    height: 10px;
+    background: #d8e9d8;
+    border-radius: 20px;
+    overflow: hidden;
+    margin-bottom: 25px;
+}
+
+.progres {
+    height: 100%;
+    width: 10%;
+    background: #219653;
+    transition: .3s;
+}
+
+.nomor {
+    color: #23834a;
+    font-weight: bold;
+    margin-bottom: 12px;
+}
+
+.pertanyaan {
+    font-size: 21px;
+    line-height: 1.5;
+    color: #10552d;
+    margin-bottom: 20px;
+}
+
+.pilihan {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.pilihan button {
+    background: #f0f7ed;
+    color: #294333;
+    border: 2px solid #d6e8d7;
+    padding: 15px;
+    border-radius: 13px;
+    text-align: left;
+    font-size: 16px;
+    cursor: pointer;
+    transition: .2s;
+}
+
+.pilihan button:hover:not(:disabled) {
+    background: #dff3df;
+    border-color: #23834a;
+}
+
+.pilihan button:disabled {
+    cursor: default;
+    opacity: 1;
+}
+
+.pilihan button.benar {
+    background: #d7f5df;
+    border-color: #219653;
+    color: #10552d;
+    font-weight: bold;
+}
+
+.pilihan button.salah {
+    background: #ffe1e1;
+    border-color: #dc5555;
+    color: #9d2929;
+}
+
+.hasil-jawaban {
+    display: none;
+    margin-top: 20px;
+    padding: 18px;
+    border-radius: 15px;
+    line-height: 1.6;
+    font-weight: bold;
+}
+
+.hasil-benar {
+    background: #dff6e5;
+    color: #146b32;
+}
+
+.hasil-salah {
+    background: #fff0e5;
+    color: #9b4c16;
+}
+
+.tombol {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 22px;
+}
+
+.btn {
+    border: none;
+    background: #10552d;
+    color: white;
+    padding: 14px 25px;
+    border-radius: 30px;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    text-decoration: none;
+}
+
+.btn:hover { background: #23834a; }
+
+.btn:disabled {
+    background: #aab9ad;
+    cursor: not-allowed;
+}
+
+#halamanHasil {
+    display: none;
+    text-align: center;
+    background: white;
+    padding: 30px 20px;
+    border-radius: 20px;
+    box-shadow: 0 5px 18px #00000010;
+    animation: muncul .7s ease;
+}
+
+@keyframes muncul {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.emoji-hasil {
+    font-size: 65px;
+    margin-bottom: 15px;
+    animation: goyang 1.5s infinite;
+}
+
+@keyframes goyang {
+    0%, 100% { transform: rotate(-8deg) scale(1); }
+    50% { transform: rotate(8deg) scale(1.15); }
+}
+
+.lingkaran-nilai {
+    width: 170px;
+    height: 170px;
+    border-radius: 50%;
+    border: 10px solid #bce5c5;
+    background: #e8f5e9;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    margin: 22px auto;
+}
+
+.nilai {
+    font-size: 48px;
+    color: #168044;
+    font-weight: bold;
+}
+
+.label-nilai {
+    font-size: 14px;
+    color: #526b58;
+}
+
+.rincian {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin: 20px 0;
+}
+
+.rincian div {
+    padding: 15px;
+    border-radius: 12px;
+    background: #f0f8f1;
+}
+
+.rincian strong {
+    display: block;
+    font-size: 25px;
+    margin-bottom: 5px;
+}
+
+.benar-hasil { color: #168044; }
+.salah-hasil { color: #d9534f; }
+
+.pesan-akhir {
+    line-height: 1.7;
+    color: #526457;
+    margin: 15px 0;
+    padding: 15px;
+    background: #fff5d9;
+    border-radius: 12px;
+}
+
+.kembali {
+    display: block;
+    text-align: center;
+    margin-top: 25px;
+    color: #10552d;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+footer {
+    background: #10552d;
+    color: white;
+    text-align: center;
+    padding: 22px;
+    margin-top: 40px;
+}
+
+@media(max-width:600px) {
+    .container { padding: 12px; }
+    .judul { font-size: 23px; }
+    .kartu { padding: 18px; }
+    .pertanyaan { font-size: 19px; }
+
+    .lingkaran-nilai {
+        width: 145px;
+        height: 145px;
+    }
+
+    .nilai { font-size: 40px; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>🌱 EDUROKOBA</h1>
+    <p>Belajar Sehat, Masa Depan Hebat!</p>
+</header>
+
+<div class="container">
+
+    <h2 class="judul">🎮 Kuis Bahaya Rokok</h2>
+
+    <p class="pembuka">
+        Hore! Kamu sudah belajar tentang bahaya rokok.
+        Sekarang, yuk uji pemahamanmu dengan menjawab pertanyaan berikut!
+    </p>
+
+    <div class="kartu" id="halamanKuis">
+
+        <div class="pengaturan-audio">
+            <h3>🎵 Pengaturan Musik Kuis</h3>
+
+            <div class="tombol-audio">
+                <button id="tombolMainkan" onclick="mainkanMusik()">
+                    ▶ Mainkan Musik
+                </button>
+
+                <button id="tombolMatikan" onclick="matikanMusik()">
+                    🔇 Matikan Musik
+                </button>
+            </div>
+
+            <p id="statusAudio">Musik sedang mati.</p>
+        </div>
+
+        <div class="info">
+            <span id="nomorSoal">Soal 1 dari 10</span>
+            <span id="nilaiSementara">Nilai: 0</span>
+        </div>
+
+        <div class="garis">
+            <div class="progres" id="progres"></div>
+        </div>
+
+        <p class="nomor" id="labelSoal">PERTANYAAN 1</p>
+
+        <h3 class="pertanyaan" id="pertanyaan"></h3>
+
+        <div class="pilihan" id="pilihan"></div>
+
+        <div class="hasil-jawaban" id="hasilJawaban"></div>
+
+        <div class="tombol">
+            <button class="btn" id="btnLanjut" onclick="lanjutSoal()" disabled>
+                Soal Berikutnya →
+            </button>
+        </div>
+
+    </div>
+
+    <div id="halamanHasil">
+
+        <div class="emoji-hasil" id="emojiHasil">🏆</div>
+
+        <h2 id="judulHasil">Hebat Sekali!</h2>
+
+        <div class="lingkaran-nilai">
+            <div class="nilai" id="nilaiAkhir">0</div>
+            <div class="label-nilai">NILAI KAMU</div>
+        </div>
+
+        <div class="rincian">
+            <div>
+                <strong class="benar-hasil" id="jumlahBenar">0</strong>
+                Jawaban Benar
+            </div>
+
+            <div>
+                <strong class="salah-hasil" id="jumlahSalah">0</strong>
+                Jawaban Salah
+            </div>
+        </div>
+
+        <p class="pesan-akhir" id="pesanHasil"></p>
+
+        <div class="tombol">
+            <button class="btn" onclick="ulangKuis()">🔄 Ulangi Kuis</button>
+
+            <a class="btn" href="materi.html">
+                📚 Kembali ke Materi
+            </a>
+        </div>
+
+    </div>
+
+    <a class="kembali" href="materi.html">← Kembali ke Pilihan Materi</a>
+
+</div>
+
+<footer>
+    © 2026 EDUROKOBA | Belajar Sehat, Masa Depan Hebat! 💚
+</footer>
+
+<script>
+const musikLatar = new Audio("musik-edurokoba.wav");
+musikLatar.loop = true;
+musikLatar.volume = 0.35;
+
+async function mainkanMusik() {
+    try {
+        await musikLatar.play();
+
+        document.getElementById("statusAudio").textContent =
+            "🎵 Musik sedang dimainkan.";
+    } catch (error) {
+        document.getElementById("statusAudio").textContent =
+            "Musik belum bisa diputar. Pastikan file musik-edurokoba.wav berada satu folder dengan kuis-rokok.html.";
+    }
+}
+
+function matikanMusik() {
+    musikLatar.pause();
+    musikLatar.currentTime = 0;
+
+    document.getElementById("statusAudio").textContent =
+        "🔇 Musik sedang mati.";
+}
+
+let audioContext = null;
+
+function siapkanAudio() {
+    const AudioClass = window.AudioContext || window.webkitAudioContext;
+
+    if (!AudioClass) return false;
+
+    if (!audioContext) {
+        audioContext = new AudioClass();
+    }
+
+    return true;
+}
+
+async function aktifkanAudio() {
+    if (!siapkanAudio()) return false;
+
+    if (audioContext.state === "suspended") {
+        await audioContext.resume();
+    }
+
+    return audioContext.state === "running";
+}
+
+function bunyikanNada(frekuensi, durasi, jenis = "sine", volume = 0.12, jeda = 0) {
+    if (!audioContext || audioContext.state !== "running") return;
+
+    const waktu = audioContext.currentTime + jeda;
+    const oscillator = audioContext.createOscillator();
+    const gain = audioContext.createGain();
+
+    oscillator.type = jenis;
+    oscillator.frequency.setValueAtTime(frekuensi, waktu);
+
+    gain.gain.setValueAtTime(0.001, waktu);
+    gain.gain.exponentialRampToValueAtTime(volume, waktu + 0.03);
+    gain.gain.exponentialRampToValueAtTime(0.001, waktu + durasi);
+
+    oscillator.connect(gain);
+    gain.connect(audioContext.destination);
+
+    oscillator.start(waktu);
+    oscillator.stop(waktu + durasi + 0.05);
+}
+
+function bicara(teks) {
+    if (!("speechSynthesis" in window)) return;
+
+    window.speechSynthesis.cancel();
+
+    const ucapan = new SpeechSynthesisUtterance(teks);
+    ucapan.lang = "id-ID";
+    ucapan.rate = 1;
+    ucapan.pitch = 1.2;
+    ucapan.volume = 1;
+
+    window.speechSynthesis.speak(ucapan);
+}
+
+async function suaraBenar() {
+    if (await aktifkanAudio()) {
+        bunyikanNada(523.25, 0.18, "sine", 0.15, 0);
+        bunyikanNada(659.25, 0.18, "sine", 0.15, 0.16);
+        bunyikanNada(783.99, 0.25, "sine", 0.17, 0.32);
+    }
+
+    bicara("Hore! Jawaban kamu benar! Hebat sekali!");
+}
+
+async function suaraSalah() {
+    if (await aktifkanAudio()) {
+        bunyikanNada(220, 0.45, "square", 0.25, 0);
+    }
+
+    setTimeout(() => {
+        bicara("Tetot! Jangan menyerah!");
+    }, 500);
+}
+
+async function suaraSelesai() {
+    if (await aktifkanAudio()) {
+        bunyikanNada(523.25, 0.20, "sine", 0.16, 0);
+        bunyikanNada(659.25, 0.20, "sine", 0.16, 0.20);
+        bunyikanNada(783.99, 0.25, "sine", 0.17, 0.40);
+        bunyikanNada(1046.50, 0.45, "sine", 0.18, 0.65);
+    }
+
+    bicara("Selamat! Kamu sudah menyelesaikan kuis bahaya rokok. Terus jaga kesehatan!");
+}
+
+const soal = [
+    {
+        tanya: "Apa yang terkandung dalam asap rokok?",
+        pilihan: [
+            "Zat berbahaya yang dapat merusak tubuh",
+            "Vitamin yang dibutuhkan tubuh",
+            "Udara bersih untuk paru-paru",
+            "Air yang menyehatkan"
+        ],
+        benar: 0,
+        penjelasan: "Asap rokok mengandung berbagai zat berbahaya yang dapat mengganggu kesehatan tubuh."
+    },
+    {
+        tanya: "Organ tubuh yang paling terkena dampak asap rokok adalah ...",
+        pilihan: ["Tulang", "Paru-paru", "Rambut", "Kuku"],
+        benar: 1,
+        penjelasan: "Paru-paru merupakan organ pernapasan yang terkena langsung oleh asap rokok."
+    },
+    {
+        tanya: "Apa dampak merokok terhadap kesehatan paru-paru?",
+        pilihan: [
+            "Membuat paru-paru semakin kuat",
+            "Membuat paru-paru lebih bersih",
+            "Dapat merusak paru-paru",
+            "Membuat napas selalu segar"
+        ],
+        benar: 2,
+        penjelasan: "Zat berbahaya dalam asap rokok dapat merusak paru-paru dan mengganggu pernapasan."
+    },
+    {
+        tanya: "Apa yang dimaksud dengan perokok pasif?",
+        pilihan: [
+            "Orang yang tidak pernah keluar rumah",
+            "Orang yang menghirup asap rokok dari orang lain",
+            "Orang yang sedang berolahraga",
+            "Orang yang sedang tidur"
+        ],
+        benar: 1,
+        penjelasan: "Perokok pasif adalah orang yang menghirup asap rokok dari orang yang sedang merokok."
+    },
+    {
+        tanya: "Mengapa anak-anak harus menjauhi rokok?",
+        pilihan: [
+            "Karena rokok dapat mengganggu kesehatan dan pertumbuhan",
+            "Karena rokok membuat anak cepat tinggi",
+            "Karena rokok membuat tubuh lebih kuat",
+            "Karena rokok membuat anak lebih pintar"
+        ],
+        benar: 0,
+        penjelasan: "Rokok mengandung zat berbahaya yang dapat mengganggu kesehatan dan perkembangan anak."
+    },
+    {
+        tanya: "Apa yang sebaiknya dilakukan jika ada orang menawarkan rokok kepada kita?",
+        pilihan: [
+            "Menerimanya agar tidak mengecewakan",
+            "Mencobanya sedikit saja",
+            "Menolak dengan sopan dan menjauhinya",
+            "Menyimpannya untuk nanti"
+        ],
+        benar: 2,
+        penjelasan: "Kita harus berani menolak rokok dan memilih kegiatan yang sehat."
+    },
+    {
+        tanya: "Apakah asap rokok dapat membahayakan orang di sekitar perokok?",
+        pilihan: [
+            "Tidak, asap rokok hanya berdampak pada perokok",
+            "Ya, asap rokok juga dapat membahayakan orang lain",
+            "Tidak, asap rokok hanya seperti udara biasa",
+            "Ya, tetapi hanya saat malam hari"
+        ],
+        benar: 1,
+        penjelasan: "Asap rokok dapat membahayakan orang lain yang ikut menghirupnya."
+    },
+    {
+        tanya: "Zat dalam rokok yang dapat menyebabkan ketergantungan adalah ...",
+        pilihan: ["Protein", "Kalsium", "Nikotin", "Vitamin C"],
+        benar: 2,
+        penjelasan: "Nikotin merupakan zat adiktif dalam rokok yang dapat menyebabkan ketergantungan."
+    },
+    {
+        tanya: "Kegiatan manakah yang lebih baik daripada merokok?",
+        pilihan: [
+            "Berolahraga dan bermain bersama teman",
+            "Mencoba rokok bersama teman",
+            "Menghirup asap rokok",
+            "Membeli rokok"
+        ],
+        benar: 0,
+        penjelasan: "Berolahraga dan melakukan kegiatan positif membantu menjaga tubuh tetap sehat."
+    },
+    {
+        tanya: "Apa pesan utama dari materi bahaya rokok?",
+        pilihan: [
+            "Rokok boleh dicoba sekali saja",
+            "Rokok membuat semua orang sehat",
+            "Kita harus menjauhi rokok demi kesehatan",
+            "Asap rokok baik untuk pernapasan"
+        ],
+        benar: 2,
+        penjelasan: "Menjauhi rokok merupakan salah satu cara menjaga kesehatan diri dan orang lain."
+    }
+];
+
+let nomor = 0;
+let skor = 0;
+let sudahMenjawab = false;
+
+function tampilkanSoal() {
+    sudahMenjawab = false;
+
+    const data = soal[nomor];
+
+    document.getElementById("nomorSoal").textContent =
+        "Soal " + (nomor + 1) + " dari " + soal.length;
+
+    document.getElementById("nilaiSementara").textContent =
+        "Nilai: " + skor;
+
+    document.getElementById("labelSoal").textContent =
+        "PERTANYAAN " + (nomor + 1);
+
+    document.getElementById("pertanyaan").textContent =
+        data.tanya;
+
+    document.getElementById("progres").style.width =
+        ((nomor + 1) / soal.length * 100) + "%";
+
+    const tempatPilihan = document.getElementById("pilihan");
+    tempatPilihan.innerHTML = "";
+
+    data.pilihan.forEach((jawaban, index) => {
+        const tombol = document.createElement("button");
+
+        tombol.textContent =
+            String.fromCharCode(65 + index) + ". " + jawaban;
+
+        tombol.onclick = function() {
+            periksaJawaban(index);
+        };
+
+        tempatPilihan.appendChild(tombol);
+    });
+
+    document.getElementById("hasilJawaban").style.display = "none";
+    document.getElementById("btnLanjut").disabled = true;
+
+    document.getElementById("btnLanjut").textContent =
+        nomor === soal.length - 1 ? "Lihat Hasil 🏆" : "Soal Berikutnya →";
+}
+
+function periksaJawaban(pilihanDipilih) {
+    if (sudahMenjawab) return;
+
+    sudahMenjawab = true;
+
+    const data = soal[nomor];
+    const semuaTombol = document.querySelectorAll("#pilihan button");
+
+    semuaTombol.forEach((tombol, index) => {
+        tombol.disabled = true;
+
+        if (index === data.benar) {
+            tombol.classList.add("benar");
+        }
+
+        if (index === pilihanDipilih && pilihanDipilih !== data.benar) {
+            tombol.classList.add("salah");
+        }
+    });
+
+    const hasil = document.getElementById("hasilJawaban");
+    hasil.style.display = "block";
+
+    if (pilihanDipilih === data.benar) {
+        skor += 10;
+
+        suaraBenar();
+
+        hasil.className = "hasil-jawaban hasil-benar";
+        hasil.innerHTML =
+            "🎉 HORE! JAWABAN KAMU BENAR!<br>" + data.penjelasan;
+
+    } else {
+        suaraSalah();
+
+        hasil.className = "hasil-jawaban hasil-salah";
+        hasil.innerHTML =
+            "🌻 YUK, JANGAN MENYERAH!<br>" +
+            "Jawaban yang benar adalah: " +
+            data.pilihan[data.benar] +
+            ".<br>" + data.penjelasan;
+    }
+
+    document.getElementById("nilaiSementara").textContent =
+        "Nilai: " + skor;
+
+    document.getElementById("btnLanjut").disabled = false;
+}
+
+function lanjutSoal() {
+    if (!sudahMenjawab) return;
+
+    if (nomor < soal.length - 1) {
+        nomor++;
+        tampilkanSoal();
+    } else {
+        tampilkanHasil();
+    }
+}
+
+function tampilkanHasil() {
+    matikanMusik();
+
+    document.getElementById("halamanKuis").style.display = "none";
+    document.getElementById("halamanHasil").style.display = "block";
+
+    const jumlahBenar = skor / 10;
+    const jumlahSalah = soal.length - jumlahBenar;
+
+    document.getElementById("nilaiAkhir").textContent = skor;
+    document.getElementById("jumlahBenar").textContent = jumlahBenar;
+    document.getElementById("jumlahSalah").textContent = jumlahSalah;
+
+    if (skor >= 80) {
+        document.getElementById("emojiHasil").textContent = "🏆🎉";
+        document.getElementById("judulHasil").textContent =
+            "HORE! KAMU HEBAT!";
+        document.getElementById("pesanHasil").textContent =
+            "Kamu sudah memahami banyak hal tentang bahaya rokok. Terus pertahankan pengetahuanmu dan jadilah anak yang sehat serta berani menjauhi rokok!";
+
+    } else if (skor >= 50) {
+        document.getElementById("emojiHasil").textContent = "😊🌟";
+        document.getElementById("judulHasil").textContent =
+            "BAGUS! TERUS BELAJAR!";
+        document.getElementById("pesanHasil").textContent =
+            "Kamu sudah berusaha dengan baik. Yuk, pelajari kembali materi bahaya rokok agar pemahamanmu semakin meningkat!";
+
+    } else {
+        document.getElementById("emojiHasil").textContent = "💪🌻";
+        document.getElementById("judulHasil").textContent =
+            "JANGAN MENYERAH!";
+        document.getElementById("pesanHasil").textContent =
+            "Tidak apa-apa, kamu masih bisa belajar lagi. Ayo ulangi kuis dan pelajari kembali materi bahaya rokok!";
+    }
+
+    suaraSelesai();
+}
+
+function ulangKuis() {
+    matikanMusik();
+
+    if ("speechSynthesis" in window) {
+        window.speechSynthesis.cancel();
+    }
+
+    nomor = 0;
+    skor = 0;
+    sudahMenjawab = false;
+
+    document.getElementById("halamanKuis").style.display = "block";
+    document.getElementById("halamanHasil").style.display = "none";
+
+    tampilkanSoal();
+}
+
+tampilkanSoal();
+
+</script>
+
+</body>
+</html>
+```

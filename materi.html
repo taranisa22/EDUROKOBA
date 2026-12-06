@@ -1,0 +1,208 @@
+```html
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Materi - EDUROKOBA</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f9f3;
+            color: #24432d;
+        }
+
+        header {
+            background: #10552d;
+            color: white;
+            padding: 20px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        header h2 {
+            font-size: 25px;
+        }
+
+        nav {
+            display: flex;
+            align-items: center;
+            gap: 22px;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        nav a:hover {
+            color: #ffe28a;
+        }
+
+        .judul {
+            text-align: center;
+            padding: 55px 20px 25px;
+        }
+
+        .judul h1 {
+            color: #10552d;
+            font-size: 34px;
+            margin-bottom: 15px;
+        }
+
+        .judul p {
+            font-size: 17px;
+            line-height: 1.7;
+        }
+
+        .materi-container {
+            max-width: 950px;
+            margin: 30px auto 70px;
+            padding: 20px;
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 30px;
+        }
+
+        .materi-card {
+            background: white;
+            border-radius: 22px;
+            padding: 35px 25px;
+            text-align: center;
+            box-shadow: 0 5px 18px rgba(0,0,0,0.08);
+            transition: 0.3s;
+        }
+
+        .materi-card:hover {
+            transform: translateY(-7px);
+        }
+
+        .gambar {
+            font-size: 75px;
+            margin-bottom: 20px;
+        }
+
+        .materi-card h2 {
+            color: #10552d;
+            margin-bottom: 15px;
+        }
+
+        .materi-card p {
+            line-height: 1.7;
+            margin-bottom: 25px;
+        }
+
+        .btn {
+            display: inline-block;
+            background: #10552d;
+            color: white;
+            text-decoration: none;
+            padding: 13px 25px;
+            border-radius: 30px;
+            font-weight: bold;
+        }
+
+        .btn:hover {
+            background: #197641;
+        }
+
+        .kembali {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        footer {
+            background: #10552d;
+            color: white;
+            text-align: center;
+            padding: 20px;
+        }
+
+        @media (max-width: 650px) {
+            .materi-container {
+                grid-template-columns: 1fr;
+            }
+
+            header {
+                justify-content: center;
+            }
+
+            .judul h1 {
+                font-size: 27px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h2>🌱 EDUROKOBA</h2>
+
+    <nav>
+        <a href="index.html">Beranda</a>
+        <a href="materi.html">Materi</a>
+        <a href="kuis.html">Kuis</a>
+        <a href="index.html">Kembali</a>
+    </nav>
+</header>
+
+<section class="judul">
+    <h1>📚 Ayo Belajar Bersama!</h1>
+    <p>
+        Hai, teman-teman hebat! Yuk, pilih materi yang ingin kamu pelajari.
+        Kenali bahayanya dan jadilah anak yang sehat!
+    </p>
+</section>
+
+<section class="materi-container">
+
+    <div class="materi-card">
+        <div class="gambar">🚭</div>
+        <h2>Bahaya Rokok</h2>
+        <p>
+            Yuk, kenali apa itu rokok, kandungan berbahaya di dalamnya,
+            dan dampaknya bagi kesehatan tubuh.
+        </p>
+        <a href="animasi-rokok.html" class="btn">
+            Mulai Belajar
+        </a>
+    </div>
+
+    <div class="materi-card">
+        <div class="gambar">💊</div>
+        <h2>Bahaya Narkoba</h2>
+        <p>
+            Yuk, pelajari pengertian narkoba, dampak buruknya,
+            dan cara melindungi diri dari narkoba.
+        </p>
+        <a href="animasi-narkoba.html" class="btn">
+            Mulai Belajar
+        </a>
+    </div>
+
+</section>
+
+<div class="kembali">
+    <a href="index.html" class="btn">⬅ Kembali ke Beranda</a>
+</div>
+
+<footer>
+    <p>© 2026 EDUROKOBA | Belajar Sehat, Masa Depan Hebat!</p>
+</footer>
+
+</body>
+</html>
+```

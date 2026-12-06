@@ -1,0 +1,722 @@
+```html
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Animasi Bahaya Rokok - EDUROKOBA</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #fffaf0;
+    color: #26352b;
+}
+
+header {
+    background: #10552d;
+    color: white;
+    padding: 18px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+header h2 {
+    font-size: 23px;
+}
+
+nav {
+    display: flex;
+    gap: 18px;
+    flex-wrap: wrap;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+nav a:hover {
+    color: #ffe28a;
+}
+
+.container {
+    width: 90%;
+    max-width: 950px;
+    margin: 35px auto;
+    text-align: center;
+}
+
+.judul {
+    color: #10552d;
+    margin-bottom: 10px;
+    font-size: 30px;
+}
+
+.subjudul {
+    color: #66736a;
+    margin-bottom: 25px;
+    line-height: 1.7;
+}
+
+.animasi {
+    background: white;
+    border-radius: 25px;
+    padding: 25px 18px;
+    min-height: 450px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.09);
+    overflow: hidden;
+}
+
+.label-adegan {
+    display: inline-block;
+    background: #e7f5eb;
+    color: #10552d;
+    padding: 10px 20px;
+    border-radius: 25px;
+    font-weight: bold;
+    font-size: 14px;
+    margin-bottom: 10px;
+}
+
+.visual {
+    min-height: 250px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 25px;
+    flex-wrap: wrap;
+    padding: 15px;
+    margin: 10px auto;
+    overflow: hidden;
+}
+
+.teks-animasi {
+    max-width: 700px;
+    margin: 15px auto;
+    font-size: 18px;
+    line-height: 1.7;
+    font-weight: bold;
+    color: #10552d;
+}
+
+.isi {
+    max-width: 700px;
+    margin: 15px auto;
+    font-size: 18px;
+    line-height: 1.7;
+    color: #526457;
+}
+
+.isi h3 {
+    color: #10552d;
+    font-size: 23px;
+    margin-bottom: 10px;
+}
+
+.peringatan {
+    background: #fff0c2;
+    border: 2px solid #f0bd43;
+    padding: 15px;
+    border-radius: 15px;
+    margin: 15px auto;
+    max-width: 650px;
+    line-height: 1.6;
+    color: #78521b;
+}
+
+.progress {
+    background: #e4e9e4;
+    height: 12px;
+    border-radius: 20px;
+    margin: 25px 0 12px;
+    overflow: hidden;
+}
+
+.progress-bar {
+    height: 100%;
+    width: 16.66%;
+    background: #20a45a;
+    transition: .4s;
+}
+
+.nomor-adegan {
+    color: #52705b;
+    font-weight: bold;
+    margin-bottom: 15px;
+}
+
+.tombol {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-top: 20px;
+}
+
+button {
+    background: #10552d;
+    color: white;
+    border: none;
+    border-radius: 30px;
+    padding: 13px 25px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: .3s;
+}
+
+button:hover {
+    background: #21834a;
+}
+
+button:disabled {
+    background: #aaa;
+    cursor: not-allowed;
+}
+
+.suara {
+    background: #e7f5eb;
+    color: #10552d;
+}
+
+.suara:hover {
+    background: #d3ecd9;
+}
+
+.btn-kuis,
+.btn-percakapan {
+    display: none;
+    padding: 15px 25px;
+    font-size: 17px;
+    box-shadow: 0 4px 12px rgba(0,0,0,.12);
+}
+
+.btn-kuis {
+    background: #f4a623;
+    color: #34240a;
+}
+
+.btn-kuis:hover {
+    background: #ffd166;
+}
+
+.btn-percakapan {
+    background: #2386c8;
+    color: white;
+}
+
+.btn-percakapan:hover {
+    background: #17679c;
+}
+
+.kembali {
+    display: block;
+    margin-top: 25px;
+    color: #10552d;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.manusia {
+    width: 220px;
+    height: 245px;
+    animation: gerak 2s infinite ease-in-out;
+}
+
+.asap {
+    fill: none;
+    stroke: #9da9a1;
+    stroke-width: 7;
+    stroke-linecap: round;
+    stroke-dasharray: 12 13;
+    animation: asapJalan 1.5s linear infinite;
+}
+
+.asap2 {
+    animation-delay: .5s;
+}
+
+.asap3 {
+    animation-delay: 1s;
+}
+
+.paru {
+    width: 280px;
+    height: 230px;
+    animation: napas 2s infinite ease-in-out;
+}
+
+.paru-rusak .bagian {
+    fill: #8b665e;
+    stroke: #60423d;
+}
+
+.paru-rusak .bintik {
+    fill: #493b36;
+}
+
+.alur {
+    stroke: #9da9a1;
+    stroke-width: 5;
+    stroke-dasharray: 8 9;
+    fill: none;
+    animation: asapJalan 1.5s linear infinite;
+}
+
+.perbandingan {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.keterangan {
+    font-weight: bold;
+    color: #45634e;
+    margin-top: 5px;
+}
+
+.jantung {
+    font-size: 125px;
+    animation: denyut 1s infinite;
+}
+
+.tubuh-svg {
+    width: 350px;
+    height: 270px;
+    max-width: 100%;
+    overflow: visible;
+}
+
+.siluet {
+    fill: #b8d8c0;
+    fill-opacity: .45;
+    stroke: #548b65;
+    stroke-width: 3;
+}
+
+.organ {
+    fill: #f39aa7;
+    stroke: #bd536c;
+    stroke-width: 2;
+}
+
+.tenggorokan {
+    fill: none;
+    stroke: #e0a16c;
+    stroke-width: 10;
+    stroke-linecap: round;
+}
+
+.cabang {
+    fill: none;
+    stroke: #e0a16c;
+    stroke-width: 7;
+    stroke-linecap: round;
+}
+
+.jalur-asap {
+    fill: none;
+    stroke: #6d7471;
+    stroke-width: 6;
+    stroke-linecap: round;
+    stroke-dasharray: 8 10;
+    animation: asapJalan 1s linear infinite;
+}
+
+.titik-asap {
+    fill: #777d79;
+    animation: bergerakAsap 2s infinite ease-in-out;
+}
+
+.titik-asap:nth-child(2) {
+    animation-delay: .4s;
+}
+
+.titik-asap:nth-child(3) {
+    animation-delay: .8s;
+}
+
+.titik-asap:nth-child(4) {
+    animation-delay: 1.2s;
+}
+
+.penunjuk {
+    font-size: 11px;
+    fill: #315a3d;
+    font-weight: bold;
+}
+
+.kotak-keterangan {
+    font-size: 12px;
+    fill: #315a3d;
+    font-weight: bold;
+}
+
+@keyframes gerak {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-5px); }
+}
+
+@keyframes asapJalan {
+    to { stroke-dashoffset: -60; }
+}
+
+@keyframes napas {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.07); }
+}
+
+@keyframes denyut {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.13); }
+}
+
+@keyframes bergerakAsap {
+    0% {
+        opacity: .2;
+        transform: translateY(15px);
+    }
+    50% { opacity: 1; }
+    100% {
+        opacity: .2;
+        transform: translateY(-20px);
+    }
+}
+
+@media(max-width:600px) {
+    header {
+        justify-content: center;
+        text-align: center;
+    }
+
+    .judul {
+        font-size: 24px;
+    }
+
+    .container {
+        width: 95%;
+        padding: 12px;
+    }
+
+    .animasi {
+        padding: 18px 12px;
+    }
+
+    .visual {
+        gap: 5px;
+        min-height: 230px;
+    }
+
+    .teks-animasi,
+    .isi {
+        font-size: 16px;
+    }
+
+    .isi h3 {
+        font-size: 20px;
+    }
+
+    .perbandingan {
+        gap: 5px;
+    }
+
+    .paru {
+        width: 130px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h2>🌿 EDUROKOBA</h2>
+    <nav>
+        <a href="index.html">Beranda</a>
+        <a href="materi.html">Materi</a>
+        <a href="materi.html">Pilihan Materi</a>
+    </nav>
+</header>
+
+<div class="container">
+
+    <h1 class="judul">Ayo Kenali Bahaya Rokok!</h1>
+    <p class="subjudul">
+        Yuk, ikuti perjalanan asap rokok masuk ke tubuh dan pelajari dampaknya bagi kesehatan!
+    </p>
+
+    <div class="animasi">
+
+        <div class="label-adegan" id="labelAdegan"></div>
+
+        <div class="visual" id="visual"></div>
+
+        <div class="teks-animasi" id="teksAnimasi"></div>
+
+        <div class="isi">
+            <h3 id="judulMateri"></h3>
+            <p id="isiMateri"></p>
+        </div>
+
+        <div id="infoPenting"></div>
+
+        <div class="progress">
+            <div class="progress-bar" id="isiGaris"></div>
+        </div>
+
+        <p class="nomor-adegan" id="nomorAdegan"></p>
+
+        <div class="tombol">
+            <button onclick="sebelumnya()" id="btnSebelumnya">
+                ← Sebelumnya
+            </button>
+
+            <button onclick="putarSuara()" class="suara">
+                🔊 Dengarkan
+            </button>
+
+            <button onclick="hentikanSuara()" class="suara">
+                🔇 Hentikan
+            </button>
+
+            <button onclick="berikutnya()" id="btnBerikutnya">
+                Berikutnya →
+            </button>
+
+            <button class="btn-percakapan" id="btnPercakapan"
+                onclick="location.href='percakapan-rokok.html'">
+                🎭 Lihat Percakapan Andi dan Rian
+            </button>
+
+            <button class="btn-kuis" id="btnKuis"
+                onclick="location.href='kuis-rokok.html'">
+                🎮 Lanjut Kerjakan Kuis
+            </button>
+        </div>
+
+    </div>
+
+    <a class="kembali" href="materi.html">
+        ← Kembali ke Pilihan Materi
+    </a>
+
+</div>
+
+<script>
+
+const karakter = `
+<svg class="manusia" viewBox="0 0 220 250" role="img" aria-label="Orang dewasa sedang merokok">
+<path d="M78 178 L75 225 L98 225 L105 178Z" fill="#344b6b"/>
+<path d="M120 178 L120 225 L145 225 L143 178Z" fill="#344b6b"/>
+<path d="M75 222 L98 222 L105 240 L62 240 Q60 230 75 222Z" fill="#333"/>
+<path d="M120 222 L145 222 L165 240 L120 240Z" fill="#333"/>
+<path d="M72 105 Q110 88 148 105 L155 184 Q110 198 65 184Z" fill="#23834a" stroke="#10552d" stroke-width="3"/>
+<rect x="99" y="88" width="29" height="30" rx="9" fill="#d99b72"/>
+<ellipse cx="111" cy="64" rx="39" ry="43" fill="#e5ad83" stroke="#9a6247" stroke-width="2"/>
+<path d="M72 61 Q65 15 111 18 Q157 17 151 61 Q136 39 121 38 Q94 45 72 61Z" fill="#30271f"/>
+<circle cx="97" cy="64" r="3" fill="#30271f"/>
+<circle cx="128" cy="64" r="3" fill="#30271f"/>
+<path d="M110 68 L105 79 L113 80" fill="none" stroke="#a86f52" stroke-width="2"/>
+<path d="M108 89 Q118 93 126 87" fill="none" stroke="#8b4b42" stroke-width="3"/>
+<path d="M76 112 Q49 119 47 148 L65 158 L87 133Z" fill="#23834a" stroke="#10552d" stroke-width="3"/>
+<path d="M47 145 Q38 151 43 163 Q51 170 65 159 L65 150Z" fill="#e5ad83"/>
+<path d="M145 112 Q171 121 163 146 L145 155 L132 137Z" fill="#23834a" stroke="#10552d" stroke-width="3"/>
+<path d="M145 145 Q137 139 130 145 L125 153 Q130 164 145 158 L153 151Z" fill="#e5ad83"/>
+<path d="M123 150 L151 150" stroke="white" stroke-width="5"/>
+<path d="M148 150 L153 150" stroke="#d94d35" stroke-width="5"/>
+</svg>`;
+
+const paruSvg = (rusak=false) => `
+<div style="width:100%;height:100%;display:flex;justify-content:center;align-items:center">
+<svg class="paru ${rusak?'paru-rusak':''}" viewBox="0 0 280 230" role="img" aria-label="Ilustrasi paru-paru">
+<path d="M140 15 L140 85 M140 72 L95 110 M140 72 L185 110" stroke="#d88b8b" stroke-width="13" fill="none" stroke-linecap="round"/>
+<path class="bagian" d="M126 78 C91 53 51 89 37 139 C22 190 61 220 103 198 C127 184 130 144 130 112Z" fill="#f38c9c" stroke="#bd536c" stroke-width="4"/>
+<path class="bagian" d="M154 78 C189 53 229 89 243 139 C258 190 219 220 177 198 C153 184 150 144 150 112Z" fill="#f38c9c" stroke="#bd536c" stroke-width="4"/>
+${rusak?'<g class="bintik"><circle cx="80" cy="137" r="9"/><circle cx="103" cy="172" r="12"/><circle cx="190" cy="132" r="11"/><circle cx="175" cy="177" r="9"/><circle cx="60" cy="176" r="6"/></g>':''}
+</svg></div>`;
+
+function tubuhSvg(fokusParu=false) {
+return `
+<svg class="tubuh-svg" viewBox="0 0 350 270" role="img" aria-label="Ilustrasi jalur asap rokok">
+<circle cx="175" cy="34" r="25" class="siluet"/>
+<path d="M163 58 L163 70 L187 70 L187 58" class="siluet"/>
+<path d="M145 72 Q175 62 205 72 L226 170 L124 170Z" class="siluet"/>
+<path d="M145 78 L112 95 L91 155 M205 78 L238 95 L259 155" stroke="#75a984" stroke-width="17" stroke-linecap="round" fill="none"/>
+<path d="M148 166 L143 245 M202 166 L207 245" stroke="#75a984" stroke-width="22" stroke-linecap="round" fill="none"/>
+<path d="M175 61 L175 132" class="tenggorokan"/>
+<path d="M175 130 L148 148 M175 130 L202 148" class="cabang"/>
+<path d="M165 117 C145 104 130 128 132 151 C134 177 151 184 166 169Z" class="organ"/>
+<path d="M185 117 C205 104 220 128 218 151 C216 177 199 184 184 169Z" class="organ"/>
+<path d="M175 51 L175 130 L148 148 M175 51 L175 130 L202 148" class="jalur-asap"/>
+<circle cx="175" cy="66" r="5" class="titik-asap"/>
+<circle cx="175" cy="91" r="5" class="titik-asap"/>
+<circle cx="175" cy="115" r="5" class="titik-asap"/>
+<circle cx="160" cy="139" r="4" class="titik-asap"/>
+<text x="207" y="32" class="penunjuk">Mulut</text>
+<path d="M198 36 L184 48" stroke="#548b65" stroke-width="1.5"/>
+<text x="218" y="91" class="penunjuk">Tenggorokan</text>
+<path d="M213 94 L181 101" stroke="#548b65" stroke-width="1.5"/>
+<text x="238" y="165" class="penunjuk">Paru-paru</text>
+<path d="M232 160 L211 153" stroke="#548b65" stroke-width="1.5"/>
+${fokusParu?'<circle cx="175" cy="145" r="48" fill="none" stroke="#e59b35" stroke-width="3" stroke-dasharray="7 5"/><text x="175" y="220" text-anchor="middle" class="kotak-keterangan">ASAP MENCAPAI PARU-PARU</text>':'<text x="175" y="220" text-anchor="middle" class="kotak-keterangan">JALUR PERJALANAN ASAP ROKOK</text>'}
+</svg>`;
+}
+
+const adegan = [
+{
+label:"🚬 SESEORANG MEROKOK",
+visual:`${karakter}<svg viewBox="0 0 220 250" style="position:absolute;width:220px;height:250px;pointer-events:none"><path class="asap" d="M145 89 Q165 65 150 45 Q135 28 153 10"/><path class="asap asap2" d="M150 100 Q180 75 166 55 Q155 40 175 20"/></svg>`,
+teks:"Rokok menghasilkan asap yang mengandung zat berbahaya.",
+judul:"Apa yang Terjadi Saat Seseorang Merokok?",
+isi:"Ketika rokok dibakar, asap yang mengandung berbagai zat berbahaya akan dihasilkan. Asap tersebut dapat masuk ke tubuh orang yang menghirupnya.",
+suara:"Lihatlah ilustrasi seseorang yang sedang merokok. Ketika rokok dibakar, asap yang mengandung zat berbahaya akan dihasilkan. Asap ini dapat masuk ke tubuh saat dihirup."
+},
+{
+label:"💨 ASAP MASUK KE TUBUH",
+visual:tubuhSvg(false),
+teks:"Asap rokok masuk melalui mulut atau hidung, kemudian melewati tenggorokan.",
+judul:"Perjalanan Asap di Dalam Tubuh",
+isi:"Saat seseorang menghirup asap rokok, zat berbahaya dapat masuk melalui mulut atau hidung. Asap kemudian melewati tenggorokan dan saluran pernapasan menuju paru-paru.",
+suara:"Sekarang perhatikan gambar tubuh manusia. Saat asap rokok dihirup, zat berbahaya masuk melalui mulut atau hidung. Kemudian asap melewati tenggorokan dan bergerak menuju paru-paru."
+},
+{
+label:"🫁 ASAP MENUJU PARU-PARU",
+visual:tubuhSvg(true),
+teks:"Asap rokok bergerak melalui saluran pernapasan hingga mencapai paru-paru.",
+judul:"Asap Mencapai Paru-Paru",
+isi:"Paru-paru merupakan organ penting untuk bernapas. Zat berbahaya dari asap rokok dapat mengganggu jaringan paru-paru dan fungsi pernapasan.",
+suara:"Asap yang terhirup dapat mencapai paru-paru. Paru-paru adalah organ penting untuk bernapas. Zat berbahaya dari asap rokok dapat mengganggu kesehatan paru-paru."
+},
+{
+label:"⚠️ PARU-PARU TERDAMPAK",
+visual:`<div class="perbandingan"><div>${paruSvg()}<div class="keterangan">Paru-paru sehat</div></div><div style="font-size:30px">➡️</div><div>${paruSvg(true)}<div class="keterangan">Ilustrasi paru-paru terdampak</div></div></div>`,
+teks:"Paparan asap rokok dapat merusak paru-paru.",
+judul:"Dampak Rokok pada Paru-Paru",
+isi:"Paparan asap rokok dalam jangka panjang dapat merusak paru-paru dan meningkatkan risiko penyakit seperti bronkitis kronis, penyakit paru obstruktif kronis, dan kanker paru-paru.",
+info:"⚠️ Gambar ini adalah ilustrasi sederhana. Kerusakan paru-paru tidak terjadi seketika, tetapi dapat berkembang akibat paparan asap rokok.",
+suara:"Lihat perbedaannya. Paru-paru sehat membantu kita bernapas dengan baik. Paparan asap rokok dapat merusak paru-paru secara bertahap dan meningkatkan risiko penyakit serius."
+},
+{
+label:"❤️ JANTUNG JUGA TERANCAM",
+visual:`<div class="jantung">❤️</div>`,
+teks:"Rokok juga membahayakan jantung dan pembuluh darah.",
+judul:"Dampak Rokok pada Jantung",
+isi:"Zat berbahaya dari rokok dapat merusak pembuluh darah dan meningkatkan risiko penyakit jantung serta stroke.",
+suara:"Tidak hanya paru-paru, merokok juga dapat membahayakan jantung dan pembuluh darah. Karena itu, kita perlu menjauhi rokok dan asapnya."
+},
+{
+label:"🌟 JADI ANAK HEBAT!",
+visual:`<div style="font-size:90px;animation:gerak 2s infinite">👦🏻 💚 👧🏻</div>`,
+teks:"Katakan TIDAK pada rokok! Sayangi tubuh dan masa depan kita!",
+judul:"Cara Menghindari Rokok",
+isi:"Jangan mencoba rokok, berani menolak ajakan merokok, jauhi asap rokok, dan ceritakan kepada orang tua atau guru jika ada orang yang menawarkan rokok. Pilih kegiatan sehat seperti berolahraga.",
+suara:"Hebat! Sekarang kita sudah belajar tentang bahaya rokok. Jika ada yang menawarkan rokok, katakan tidak. Jauhi asap rokok dan ceritakan kepada orang tua atau guru. Ayo hidup sehat tanpa rokok!"
+}
+];
+
+let posisi = 0;
+
+function hentikanSuara() {
+    if ("speechSynthesis" in window) {
+        window.speechSynthesis.cancel();
+    }
+}
+
+function putarSuara() {
+    if (!("speechSynthesis" in window)) {
+        alert("Browser belum mendukung suara.");
+        return;
+    }
+
+    hentikanSuara();
+
+    const ucapan = new SpeechSynthesisUtterance(adegan[posisi].suara);
+    ucapan.lang = "id-ID";
+    ucapan.rate = .85;
+    ucapan.pitch = 1.05;
+    ucapan.volume = 1;
+
+    window.speechSynthesis.speak(ucapan);
+}
+
+function tampilkanAdegan() {
+    const data = adegan[posisi];
+
+    document.getElementById("labelAdegan").textContent = data.label;
+    document.getElementById("visual").innerHTML = data.visual;
+    document.getElementById("teksAnimasi").textContent = data.teks;
+    document.getElementById("judulMateri").textContent = data.judul;
+    document.getElementById("isiMateri").textContent = data.isi;
+
+    document.getElementById("nomorAdegan").textContent =
+        "Adegan " + (posisi + 1) + " dari " + adegan.length;
+
+    document.getElementById("isiGaris").style.width =
+        ((posisi + 1) / adegan.length * 100) + "%";
+
+    document.getElementById("btnSebelumnya").disabled = posisi === 0;
+
+    const selesai = posisi === adegan.length - 1;
+
+    document.getElementById("btnBerikutnya").style.display =
+        selesai ? "none" : "inline-block";
+
+    document.getElementById("btnKuis").style.display =
+        selesai ? "inline-block" : "none";
+
+    document.getElementById("btnPercakapan").style.display =
+        selesai ? "inline-block" : "none";
+
+    const info = document.getElementById("infoPenting");
+
+    if (data.info) {
+        info.style.display = "block";
+        info.className = "peringatan";
+        info.textContent = data.info;
+    } else {
+        info.style.display = "none";
+        info.className = "";
+        info.textContent = "";
+    }
+
+    hentikanSuara();
+}
+
+function berikutnya() {
+    hentikanSuara();
+
+    if (posisi < adegan.length - 1) {
+        posisi++;
+        tampilkanAdegan();
+    }
+}
+
+function sebelumnya() {
+    hentikanSuara();
+
+    if (posisi > 0) {
+        posisi--;
+        tampilkanAdegan();
+    }
+}
+
+tampilkanAdegan();
+
+</script>
+
+</body>
+</html>
+```

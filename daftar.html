@@ -1,0 +1,136 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daftar EduRokoba</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            margin: 0;
+            background: #eaf5ed;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .container {
+            background: white;
+            width: 400px;
+            max-width: 90%;
+            padding: 35px;
+            border-radius: 20px;
+            box-shadow: 0 5px 20px #00000015;
+            text-align: center;
+        }
+
+        h1 {
+            color: #176b45;
+        }
+
+        input {
+            width: 100%;
+            padding: 14px;
+            margin: 10px 0;
+            border: 1px solid #ccc;
+            border-radius: 10px;
+            font-size: 15px;
+        }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            background: #176b45;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 15px;
+        }
+
+        a {
+            color: #176b45;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        #pesan {
+            font-size: 14px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <h1>Buat Akun</h1>
+        <p>Daftar untuk mulai belajar bersama EduRokoba.</p>
+
+        <form onsubmit="daftar(event)">
+            <input
+                type="text"
+                id="nama"
+                placeholder="Nama lengkap"
+                required
+            >
+
+            <input
+                type="email"
+                id="email"
+                placeholder="Email"
+                required
+            >
+
+            <input
+                type="password"
+                id="password"
+                placeholder="Buat password"
+                minlength="6"
+                required
+            >
+
+            <button type="submit">Daftar</button>
+        </form>
+
+        <p id="pesan"></p>
+
+        <p>Sudah punya akun?
+            <a href="login.html">Masuk</a>
+        </p>
+    </div>
+
+    <script>
+        function daftar(event) {
+            event.preventDefault();
+
+            const nama = document.getElementById("nama").value.trim();
+            const email = document.getElementById("email").value.trim();
+            const password = document.getElementById("password").value;
+
+            const akun = {
+                nama: nama,
+                email: email,
+                password: password
+            };
+
+            localStorage.setItem(
+                "akunEduRokoba",
+                JSON.stringify(akun)
+            );
+
+            alert("Pendaftaran berhasil! Silakan login.");
+            window.location.href = "login.html";
+        }
+    </script>
+
+</body>
+</html>
