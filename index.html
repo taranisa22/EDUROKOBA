@@ -1,4 +1,4 @@
-```html
+
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -123,6 +123,24 @@ nav a.aktif {
     box-shadow: 0 8px 20px rgba(16,85,45,0.25);
 }
 
+/* TOMBOL SUARA */
+
+.tombol-suara {
+    margin-top: 15px;
+    padding: 10px 18px;
+    border: none;
+    border-radius: 25px;
+    background: #23834a;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.tombol-suara:hover {
+    background: #10552d;
+}
+
 /* KARAKTER */
 
 .karakter-area {
@@ -243,7 +261,6 @@ footer strong {
     <nav>
         <a href="index.html" class="aktif">Beranda</a>
         <a href="materi.html">Materi</a>
-        <a href="kuis.html">Kuis</a>
     </nav>
 </header>
 
@@ -271,6 +288,14 @@ footer strong {
         <a href="materi.html" class="btn">
             🚀 Yuk, Mulai Belajar!
         </a>
+
+        <br>
+
+        <audio id="suaraBeranda" src="suara-beranda.mp3" preload="auto"></audio>
+
+        <button class="tombol-suara" onclick="putarSuara()">
+            🔊 Dengarkan Sapaan
+        </button>
 
     </div>
 
@@ -309,6 +334,18 @@ footer strong {
     <p>© 2026 EDUROKOBA | Belajar Sehat, Masa Depan Hebat!</p>
 </footer>
 
+<script>
+function putarSuara() {
+    const audio = document.getElementById("suaraBeranda");
+
+    audio.pause();
+    audio.currentTime = 0;
+
+    audio.play().catch(function() {
+        alert("Suara belum bisa diputar. Pastikan file suara-beranda.mp3 berada di folder yang sama dengan index.html.");
+    });
+}
+</script>
+
 </body>
 </html>
-```
