@@ -1,10 +1,9 @@
-```html
 <!DOCTYPE html>
 <html lang="id">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Animasi Bahaya Narkoba - EDUROKOBA</title>
+<title>Materi Bahaya Narkoba - EDUROKOBA</title>
 
 <style>
 * {
@@ -15,12 +14,13 @@
 
 body {
     font-family: Arial, sans-serif;
-    background: #fffaf0;
-    color: #26352b;
+    background: #eaf5ed;
+    color: #183b28;
+    min-height: 100vh;
 }
 
 header {
-    background: #10552d;
+    background: #10552D;
     color: white;
     padding: 18px 7%;
     display: flex;
@@ -30,279 +30,216 @@ header {
     gap: 12px;
 }
 
-header h2 {
-    font-size: 23px;
-}
-
-nav {
-    display: flex;
-    gap: 18px;
-    flex-wrap: wrap;
+.logo {
+    font-size: 25px;
+    font-weight: bold;
 }
 
 nav a {
     color: white;
     text-decoration: none;
-    font-weight: bold;
-}
-
-nav a:hover {
-    color: #ffe28a;
+    margin-left: 18px;
+    font-size: 14px;
 }
 
 .container {
-    width: 90%;
-    max-width: 950px;
+    max-width: 900px;
     margin: 35px auto;
+    padding: 20px;
+}
+
+.slide {
+    display: none;
+    background: white;
+    border-radius: 18px;
+    padding: 30px;
+    min-height: 470px;
+    box-shadow: 0 5px 18px rgba(0,0,0,0.10);
     text-align: center;
 }
 
-.judul {
-    color: #10552d;
-    margin-bottom: 10px;
-    font-size: 30px;
+.slide.active {
+    display: block;
+    animation: muncul 0.4s ease;
 }
 
-.subjudul {
-    color: #66736a;
-    margin-bottom: 25px;
+@keyframes muncul {
+    from {
+        opacity: 0;
+        transform: translateX(15px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
 }
 
-.animasi {
-    background: white;
-    border-radius: 25px;
-    padding: 25px 18px;
-    min-height: 450px;
-    box-shadow: 0 5px 20px rgba(0,0,0,0.09);
-    overflow: hidden;
-}
-
-.visual {
-    min-height: 250px;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    gap: 25px;
-    flex-wrap: wrap;
-    padding: 15px;
-}
-
-.karakter {
-    width: 150px;
-    height: 230px;
-    animation: lompat 2s infinite ease-in-out;
-}
-
-@keyframes lompat {
-    0%, 100% { transform: translateY(0); }
-    50% { transform: translateY(-12px); }
-}
-
-.kepala {
-    fill: #f2bd91;
-    stroke: #70452e;
-    stroke-width: 2;
-}
-
-.baju {
-    fill: #2386c8;
-    stroke: #164f78;
-    stroke-width: 2;
-}
-
-.tangan, .kaki {
-    stroke: #70452e;
-    stroke-width: 10;
-    stroke-linecap: round;
-    fill: none;
-}
-
-.rambut {
-    fill: #38251c;
-}
-
-.mata {
-    fill: #222;
-}
-
-.mulut {
-    fill: none;
-    stroke: #8c3c35;
-    stroke-width: 2;
-    stroke-linecap: round;
-}
-
-.teks-karakter {
+.nomor {
+    color: #23834A;
     font-weight: bold;
-    color: #10552d;
-    margin-top: -5px;
+    margin-bottom: 12px;
 }
 
-.ikon-besar {
-    font-size: 100px;
-    animation: membesar 2s infinite ease-in-out;
+h1 {
+    color: #10552D;
+    font-size: 28px;
+    margin-bottom: 20px;
 }
 
-@keyframes membesar {
-    0%, 100% { transform: scale(1); }
-    50% { transform: scale(1.12); }
-}
-
-.otak {
-    font-size: 100px;
-    animation: berputar 4s infinite linear;
-}
-
-@keyframes berputar {
-    0% { transform: rotate(-8deg); }
-    50% { transform: rotate(8deg); }
-    100% { transform: rotate(-8deg); }
-}
-
-.permen {
-    font-size: 85px;
-    animation: putarPermen 2s infinite ease-in-out;
-}
-
-@keyframes putarPermen {
-    0% { transform: rotate(-15deg) translateY(0); }
-    25% { transform: rotate(15deg) translateY(-15px); }
-    50% { transform: rotate(-15deg) translateY(0); }
-    75% { transform: rotate(15deg) translateY(-15px); }
-    100% { transform: rotate(-15deg) translateY(0); }
-}
-
-.tanda-bahaya {
-    font-size: 65px;
-    animation: kedip 1s infinite;
-}
-
-@keyframes kedip {
-    0%, 100% { opacity: 1; transform: scale(1); }
-    50% { opacity: .4; transform: scale(1.2); }
-}
-
-.karakter-menolak {
-    width: 180px;
-    height: 250px;
-    animation: geleng 1.5s infinite ease-in-out;
-    transform-origin: center;
-}
-
-@keyframes geleng {
-    0%, 100% { transform: rotate(0); }
-    25% { transform: rotate(-5deg); }
-    75% { transform: rotate(5deg); }
-}
-
-.tangan-menolak {
-    animation: angkat 1s infinite alternate;
-    transform-origin: 110px 130px;
-}
-
-@keyframes angkat {
-    from { transform: rotate(-5deg); }
-    to { transform: rotate(15deg); }
-}
-
-.peringatan {
-    background: #fff0c2;
-    border: 2px solid #f0bd43;
-    padding: 15px;
-    border-radius: 15px;
-    margin: 15px auto;
-    max-width: 650px;
-    line-height: 1.6;
+.media {
+    width: 100%;
+    max-width: 570px;
+    height: 270px;
+    object-fit: contain;
+    border-radius: 12px;
+    margin: 10px auto 20px;
+    display: block;
+    background: #f2f5f2;
 }
 
 .isi {
+    font-size: 17px;
+    line-height: 1.8;
+    text-align: left;
     max-width: 700px;
-    margin: 15px auto;
-    font-size: 18px;
-    line-height: 1.7;
+    margin: 0 auto;
 }
 
-.progress {
-    background: #e4e9e4;
-    height: 12px;
-    border-radius: 20px;
-    margin: 25px 0;
-    overflow: hidden;
+.isi p {
+    margin-bottom: 12px;
 }
 
-.progress-bar {
-    height: 100%;
-    width: 16.66%;
-    background: #20a45a;
-    transition: .4s;
+.isi ul, .isi ol {
+    padding-left: 25px;
+    margin: 10px 0;
 }
 
-.tombol {
+.isi li {
+    margin-bottom: 8px;
+}
+
+.pesan {
+    background: #e2f3e6;
+    border-left: 5px solid #23834A;
+    padding: 15px;
+    border-radius: 8px;
+    margin-top: 18px;
+    font-weight: bold;
+    line-height: 1.6;
+}
+
+.kontrol-suara {
     display: flex;
     justify-content: center;
-    gap: 12px;
     flex-wrap: wrap;
-    margin-top: 20px;
+    gap: 10px;
+    margin-top: 25px;
+}
+
+.kontrol-slide {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 25px;
 }
 
 button {
-    background: #10552d;
-    color: white;
     border: none;
-    border-radius: 30px;
-    padding: 13px 25px;
-    font-size: 16px;
-    font-weight: bold;
+    background: #23834A;
+    color: white;
+    padding: 12px 18px;
+    border-radius: 9px;
     cursor: pointer;
+    font-size: 14px;
+    font-weight: bold;
 }
 
 button:hover {
-    background: #21834a;
+    background: #10552D;
 }
 
 button:disabled {
-    background: #aaa;
+    background: #a5b8aa;
     cursor: not-allowed;
 }
 
-.suara {
-    background: #e7f5eb;
-    color: #10552d;
+.dengarkan {
+    background: #10552D;
+}
+
+.berhenti {
+    background: #b52d2d;
+}
+
+.bunyikan {
+    background: #2876b8;
+}
+
+/* TOMBOL KUIS DAN PERCAKAPAN */
+.aksi-akhir {
+    display: none;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 22px;
 }
 
 .btn-kuis {
-    display: none;
     background: #f4a623;
     color: #34240a;
-    padding: 15px 28px;
-    font-size: 17px;
-    box-shadow: 0 4px 12px rgba(0,0,0,.12);
-    animation: membesar 1.5s infinite ease-in-out;
+    padding: 14px 25px;
+    font-size: 16px;
+}
+
+.btn-percakapan {
+    background: #2386c8;
+    color: white;
+    padding: 14px 25px;
+    font-size: 16px;
 }
 
 .btn-kuis:hover {
     background: #ffd166;
 }
 
-.btn-percakapan {
-    display: none;
-    background: #2386c8;
-    color: white;
-    padding: 15px 25px;
-    font-size: 17px;
-    box-shadow: 0 4px 12px rgba(0,0,0,.12);
-}
-
 .btn-percakapan:hover {
     background: #17679c;
 }
 
-.kembali {
-    display: block;
-    margin-top: 25px;
-    color: #10552d;
+/* TOMBOL KEMBALI KE PILIHAN MATERI */
+.kembali-materi {
+    display: flex;
+    justify-content: center;
+    margin-top: 22px;
+}
+
+.btn-kembali {
+    background: #10552D;
+    color: white;
+    padding: 13px 22px;
+    font-size: 15px;
     text-decoration: none;
+    border-radius: 9px;
+    display: inline-block;
+}
+
+.btn-kembali:hover {
+    background: #23834A;
+}
+
+.progress {
+    text-align: center;
+    margin-top: 18px;
+    color: #42634d;
     font-weight: bold;
+}
+
+footer {
+    text-align: center;
+    padding: 20px;
+    color: #55715d;
+    font-size: 13px;
 }
 
 @media(max-width:600px) {
@@ -311,16 +248,25 @@ button:disabled {
         text-align: center;
     }
 
-    .judul {
-        font-size: 24px;
+    nav a {
+        margin: 5px;
+        display: inline-block;
+    }
+
+    .slide {
+        padding: 20px;
+    }
+
+    h1 {
+        font-size: 23px;
+    }
+
+    .media {
+        height: 210px;
     }
 
     .isi {
         font-size: 16px;
-    }
-
-    .visual {
-        gap: 5px;
     }
 }
 </style>
@@ -329,229 +275,467 @@ button:disabled {
 <body>
 
 <header>
-    <h2>🌿 EDUROKOBA</h2>
+    <div class="logo">EDUROKOBA</div>
     <nav>
         <a href="index.html">Beranda</a>
         <a href="materi.html">Materi</a>
-        <a href="materi.html">Pilihan Materi</a>
+        <a href="kuis-narkoba.html">Kuis Narkoba</a>
     </nav>
 </header>
 
 <div class="container">
-    <h1 class="judul">Ayo Kenali Bahaya Narkoba!</h1>
-    <p class="subjudul">Belajar bersama karakter anak hebat EDUROKOBA 🌟</p>
 
-    <div class="animasi">
-        <h2 id="judulAdegan"></h2>
+    <!-- SLIDE 1 -->
+    <section class="slide active">
+        <div class="nomor">SLIDE 1 DARI 7</div>
+        <h1>Apa Itu Narkoba?</h1>
 
-        <div class="visual" id="visual"></div>
+        <video class="media" controls playsinline preload="metadata">
+            <source src="apa-itu-narkoba.mp4" type="video/mp4">
+            Browser Anda tidak mendukung pemutaran video.
+        </video>
 
-        <div class="isi" id="isi"></div>
+        <div class="isi">
+            <p>
+                Narkoba adalah singkatan dari narkotika, psikotropika,
+                dan bahan adiktif lainnya. Narkoba merupakan zat yang
+                dapat memengaruhi kerja otak dan tubuh manusia.
+            </p>
 
-        <div id="peringatan"></div>
+            <p>
+                Penyalahgunaan narkoba sangat berbahaya karena dapat
+                menyebabkan kecanduan, merusak kesehatan, dan
+                menghancurkan masa depan seseorang.
+            </p>
+        </div>
+    </section>
 
-        <div class="progress">
-            <div class="progress-bar" id="progressBar"></div>
+    <!-- SLIDE 2: JENIS-JENIS NARKOBA -->
+    <section class="slide">
+        <div class="nomor">SLIDE 2 DARI 7</div>
+        <h1>Jenis-Jenis Narkoba</h1>
+
+        <video class="media" controls playsinline preload="metadata">
+            <source src="jenis-narkoba.mp4" type="video/mp4">
+            Browser Anda tidak mendukung pemutaran video.
+        </video>
+
+        <div class="isi">
+            <p>
+                Narkoba terdiri dari beberapa jenis yang memiliki
+                pengaruh berbeda terhadap tubuh manusia. Secara umum,
+                narkoba dibagi menjadi tiga kelompok, yaitu:
+            </p>
+
+            <p><b>1. Narkotika</b></p>
+            <p>
+                Narkotika adalah zat yang dapat memengaruhi kesadaran,
+                mengurangi rasa sakit, dan menyebabkan ketergantungan
+                apabila disalahgunakan.
+            </p>
+
+            <p><b>2. Psikotropika</b></p>
+            <p>
+                Psikotropika adalah zat yang dapat memengaruhi kerja otak
+                sehingga mengubah pikiran, perasaan, dan perilaku seseorang.
+            </p>
+
+            <p><b>3. Bahan Adiktif Lainnya</b></p>
+            <p>
+                Bahan adiktif adalah zat yang dapat menyebabkan
+                ketergantungan. Contohnya nikotin pada rokok dan alkohol.
+            </p>
         </div>
 
-        <p id="nomorAdegan"></p>
-
-        <div class="tombol">
-            <button onclick="sebelumnya()" id="btnSebelumnya">⬅ Sebelumnya</button>
-            <button onclick="putarSuara()" class="suara">🔊 Dengarkan</button>
-            <button onclick="hentikanSuara()" class="suara">🔇 Hentikan</button>
-            <button onclick="berikutnya()" id="btnBerikutnya">Selanjutnya ➡</button>
-
-            <button class="btn-percakapan" id="btnPercakapan"
-                onclick="location.href='percakapan-narkoba.html'">
-                🎭 Lihat Percakapan Menolak Permen
-            </button>
-
-            <button class="btn-kuis" id="btnKuis"
-                onclick="location.href='kuis-narkoba.html'">
-                🎮 Lanjut Kerjakan Kuis
-            </button>
+        <div class="pesan">
+            Kenali jenis-jenis narkoba dan jangan pernah mencoba
+            atau menyalahgunakannya!
         </div>
+    </section>
+
+    <!-- SLIDE 3 -->
+    <section class="slide">
+        <div class="nomor">SLIDE 3 DARI 7</div>
+        <h1>Bahaya Narkoba bagi Kesehatan</h1>
+
+        <video class="media" controls playsinline preload="metadata">
+            <source src="bahaya-narkoba-kesehatan.mp4" type="video/mp4">
+            Browser Anda tidak mendukung pemutaran video.
+        </video>
+
+        <div class="isi">
+            <p>
+                Narkoba dapat merusak berbagai organ tubuh,
+                terutama otak. Jika disalahgunakan, narkoba
+                dapat menyebabkan gangguan kesehatan seperti:
+            </p>
+
+            <ul>
+                <li><b>Otak:</b> mengganggu ingatan dan kemampuan berpikir.</li>
+                <li><b>Jantung:</b> dapat mengganggu kerja jantung.</li>
+                <li><b>Hati:</b> dapat menyebabkan kerusakan hati.</li>
+                <li><b>Perilaku:</b> dapat menyebabkan perubahan emosi dan perilaku.</li>
+            </ul>
+
+            <p>
+                Karena itu, kita harus menjauhi narkoba agar tubuh
+                tetap sehat.
+            </p>
+        </div>
+    </section>
+
+    <!-- SLIDE 4 -->
+    <section class="slide">
+        <div class="nomor">SLIDE 4 DARI 7</div>
+        <h1>Narkoba Dapat Menyebabkan Kematian</h1>
+
+        <video class="media" controls playsinline preload="metadata">
+            <source src="narkoba-menyebabkan-kematian.mp4" type="video/mp4">
+            Browser Anda tidak mendukung pemutaran video.
+        </video>
+
+        <div class="isi">
+            <p>
+                Penyalahgunaan narkoba dapat menyebabkan keracunan,
+                kerusakan organ tubuh, gangguan pernapasan, dan
+                gangguan kerja jantung.
+            </p>
+
+            <p>
+                Jika kondisi tersebut semakin parah, seseorang
+                bahkan dapat kehilangan nyawanya.
+            </p>
+
+            <p>
+                Narkoba bukanlah sesuatu yang boleh dicoba.
+                Sayangi tubuh dan kehidupan kita dengan menjauhi narkoba.
+            </p>
+        </div>
+
+        <div class="pesan">
+            Narkoba dapat merusak kesehatan dan mengancam nyawa.
+            Jangan pernah mencoba narkoba!
+        </div>
+    </section>
+
+    <!-- SLIDE 5 -->
+    <section class="slide">
+        <div class="nomor">SLIDE 5 DARI 7</div>
+        <h1>Penyalahgunaan Narkoba Melanggar Hukum</h1>
+
+        <video class="media" controls playsinline preload="metadata">
+            <source src="narkoba-melanggar-hukum.mp4" type="video/mp4">
+            Browser Anda tidak mendukung pemutaran video.
+        </video>
+
+        <div class="isi">
+            <p>
+                Penyalahgunaan dan peredaran gelap narkoba merupakan
+                tindakan yang melanggar hukum.
+            </p>
+
+            <p>
+                Orang yang terlibat dalam penyalahgunaan atau
+                peredaran gelap narkoba dapat dikenai hukuman
+                sesuai dengan peraturan yang berlaku.
+            </p>
+
+            <p>
+                Kita harus berani menolak jika ada orang yang
+                menawarkan narkoba kepada kita.
+            </p>
+        </div>
+    </section>
+
+    <!-- SLIDE 6 -->
+    <section class="slide">
+        <div class="nomor">SLIDE 6 DARI 7</div>
+        <h1>Akibat Narkoba, Bisa Dipenjara</h1>
+
+        <video class="media" controls playsinline preload="metadata">
+            <source src="akibat-narkoba-dipenjara.mp4" type="video/mp4">
+            Browser Anda tidak mendukung pemutaran video.
+        </video>
+
+        <div class="isi">
+            <p>
+                Orang yang terlibat dalam penyalahgunaan atau
+                peredaran gelap narkoba dapat menghadapi proses
+                hukum dan hukuman sesuai dengan peraturan yang berlaku.
+            </p>
+
+            <p>
+                Selain itu, narkoba dapat membuat seseorang kehilangan
+                kesempatan untuk belajar, bekerja, dan meraih cita-cita.
+            </p>
+
+            <p>
+                Jangan sampai masa depan kita hancur hanya karena
+                mencoba narkoba.
+            </p>
+        </div>
+
+        <div class="pesan">
+            Pilih masa depan yang cerah. Jangan biarkan narkoba
+            menghancurkan cita-citamu!
+        </div>
+    </section>
+
+    <!-- SLIDE 7 -->
+    <section class="slide">
+        <div class="nomor">SLIDE 7 DARI 7</div>
+        <h1>Cara Menghindari Narkoba</h1>
+
+        <video class="media" controls playsinline preload="metadata">
+            <source src="cara-menghindari-narkoba.mp4" type="video/mp4">
+            Browser Anda tidak mendukung pemutaran video.
+        </video>
+
+        <div class="isi">
+            <p>
+                Ada beberapa cara agar kita terhindar dari bahaya narkoba:
+            </p>
+
+            <ol>
+                <li>Memilih teman dan pergaulan yang baik.</li>
+                <li>Berani berkata tidak ketika ditawari narkoba.</li>
+                <li>Mengikuti kegiatan positif di sekolah.</li>
+                <li>Rajin belajar dan berolahraga.</li>
+                <li>Menceritakan kepada orang tua atau guru jika ada yang menawarkan narkoba.</li>
+            </ol>
+        </div>
+
+        <div class="pesan" style="text-align:center">
+            <h2>KATAKAN TIDAK PADA NARKOBA!</h2>
+            <p>Hidup Sehat, Raih Cita-Cita!</p>
+        </div>
+    </section>
+
+    <!-- TOMBOL SUARA -->
+    <div class="kontrol-suara">
+        <button class="dengarkan" onclick="dengarkanPenjelasan()">
+            Dengarkan Penjelasan
+        </button>
+
+        <button class="berhenti" onclick="berhentikanSuara()">
+            Berhentikan Suara
+        </button>
+
+        <button class="bunyikan" onclick="bunyikanSuara()">
+            Bunyikan Suara
+        </button>
     </div>
 
-    <a class="kembali" href="materi.html">← Kembali ke Pilihan Materi</a>
+    <!-- TOMBOL SLIDE -->
+    <div class="kontrol-slide">
+        <button onclick="sebelumnya()" id="btnPrev">
+            Sebelumnya
+        </button>
+
+        <button onclick="berikutnya()" id="btnNext">
+            Berikutnya
+        </button>
+    </div>
+
+    <div class="progress" id="progress">
+        Slide 1 dari 7
+    </div>
+
+    <!-- TOMBOL AKHIR MATERI -->
+    <div class="aksi-akhir" id="aksiAkhir">
+
+        <button class="btn-percakapan"
+                onclick="location.href='percakapan-narkoba.html'">
+            🎭 Lihat Percakapan
+        </button>
+
+        <button class="btn-kuis"
+                onclick="location.href='kuis-narkoba.html'">
+            🎮 Kerjakan Kuis
+        </button>
+
+    </div>
+
+    <!-- TOMBOL KEMBALI KE PILIHAN MATERI -->
+    <div class="kembali-materi">
+        <a href="materi.html" class="btn-kembali">
+            ← Kembali ke Pilihan Materi
+        </a>
+    </div>
+
 </div>
+
+<footer>
+    EDUROKOBA - Edukasi Bahaya Rokok dan Narkoba
+</footer>
 
 <script>
-const gambarAnak = `
-<svg class="karakter" viewBox="0 0 150 230" xmlns="http://www.w3.org/2000/svg">
-    <path class="rambut" d="M35 48 Q28 5 75 10 Q120 5 115 55 L105 68 L42 68 Z"/>
-    <circle cx="34" cy="65" r="10" class="kepala"/>
-    <circle cx="116" cy="65" r="10" class="kepala"/>
-    <ellipse cx="75" cy="65" rx="41" ry="48" class="kepala"/>
-    <path class="rambut" d="M35 48 Q45 15 77 28 Q100 15 115 48 Q95 37 82 43 Q60 31 35 48 Z"/>
-    <circle cx="60" cy="65" r="3.5" class="mata"/>
-    <circle cx="90" cy="65" r="3.5" class="mata"/>
-    <path d="M62 85 Q75 97 88 85" class="mulut"/>
-    <rect x="65" y="105" width="20" height="20" class="kepala"/>
-    <path class="baju" d="M43 119 Q75 105 107 119 L119 184 L31 184 Z"/>
-    <path d="M63 116 L75 132 L87 116" fill="white" stroke="#164f78" stroke-width="2"/>
-    <path class="tangan" d="M42 128 L19 163 L12 158"/>
-    <path class="tangan" d="M108 128 L130 160 L138 151"/>
-    <path class="kaki" d="M56 184 L51 215"/>
-    <path class="kaki" d="M94 184 L99 215"/>
-    <path d="M35 215 Q48 207 60 215 L61 222 L33 222 Z" fill="#333"/>
-    <path d="M89 215 Q102 207 115 215 L117 222 L89 222 Z" fill="#333"/>
-</svg>
-`;
+const slides = document.querySelectorAll(".slide");
 
-const anakMenolak = `
-<svg class="karakter-menolak" viewBox="0 0 170 250" xmlns="http://www.w3.org/2000/svg">
-    <path class="rambut" d="M35 48 Q28 5 75 10 Q120 5 115 55 L105 68 L42 68 Z"/>
-    <circle cx="34" cy="65" r="10" class="kepala"/>
-    <circle cx="116" cy="65" r="10" class="kepala"/>
-    <ellipse cx="75" cy="65" rx="41" ry="48" class="kepala"/>
-    <path class="rambut" d="M35 48 Q45 15 77 28 Q100 15 115 48 Q95 37 82 43 Q60 31 35 48 Z"/>
-    <circle cx="60" cy="65" r="3.5" class="mata"/>
-    <circle cx="90" cy="65" r="3.5" class="mata"/>
-    <path d="M62 91 Q75 78 88 91" class="mulut"/>
-    <rect x="65" y="105" width="20" height="20" class="kepala"/>
-    <path class="baju" d="M43 119 Q75 105 107 119 L119 184 L31 184 Z"/>
-    <path d="M63 116 L75 132 L87 116" fill="white" stroke="#164f78" stroke-width="2"/>
-    <path class="tangan" d="M42 128 L19 163 L12 158"/>
-    <g class="tangan-menolak">
-        <path d="M108 128 L135 105 L143 90" class="tangan"/>
-        <circle cx="143" cy="83" r="10" fill="#f2bd91" stroke="#70452e" stroke-width="2"/>
-    </g>
-    <path class="kaki" d="M56 184 L51 215"/>
-    <path class="kaki" d="M94 184 L99 215"/>
-    <path d="M35 215 Q48 207 60 215 L61 222 L33 222 Z" fill="#333"/>
-    <path d="M89 215 Q102 207 115 215 L117 222 L89 222 Z" fill="#333"/>
-    <text x="143" y="70" font-size="22" text-anchor="middle">✋</text>
-</svg>
-`;
+let slideSekarang = 0;
+let audioNarasi = null;
+let nomorProses = 0;
+let videoSedangDiputar = null;
 
-const adegan = [
-{
-judul: "1. Apa Itu Narkoba?",
-visual: `<div>${gambarAnak}<p class="teks-karakter">Ayo belajar!</p></div><div class="ikon-besar">📚</div>`,
-isi: "Halo teman-teman! Hari ini kita akan belajar tentang narkoba. Narkoba adalah zat yang dapat memengaruhi kerja otak dan tubuh. Penyalahgunaannya dapat membahayakan kesehatan.",
-peringatan: "",
-narasi: "Halo teman-teman! Hari ini kita akan belajar tentang narkoba. Narkoba adalah zat yang dapat memengaruhi kerja otak dan tubuh. Penyalahgunaannya dapat membahayakan kesehatan."
-},
-{
-judul: "2. Narkoba Dapat Merusak Otak",
-visual: `<div><div class="otak">🧠</div><p class="teks-karakter">Otak kita harus dijaga!</p></div><div>${gambarAnak}</div>`,
-isi: "Narkoba dapat mengganggu kerja otak. Akibatnya, seseorang bisa mengalami kesulitan berpikir, sulit berkonsentrasi, dan mengalami perubahan perilaku.",
-peringatan: "",
-narasi: "Narkoba dapat mengganggu kerja otak. Akibatnya, seseorang bisa mengalami kesulitan berpikir, sulit berkonsentrasi, dan mengalami perubahan perilaku."
-},
-{
-judul: "3. Dampak Buruk Narkoba",
-visual: `<div class="ikon-besar">🫀</div><div class="ikon-besar">🫁</div><div class="ikon-besar">😟</div>`,
-isi: "Penyalahgunaan narkoba dapat mengganggu kesehatan tubuh, termasuk kerja jantung, pernapasan, otak, dan kesehatan mental. Karena itu, kita harus menjauhinya.",
-peringatan: "",
-narasi: "Penyalahgunaan narkoba dapat mengganggu kesehatan tubuh, termasuk kerja jantung, pernapasan, otak, dan kesehatan mental. Karena itu, kita harus menjauhinya."
-},
-{
-judul: "4. Waspada Permen yang Tidak Dikenal!",
-visual: `
-<div>
-    <div class="permen">🍬</div>
-    <p class="teks-karakter">Permen yang tidak dikenal!</p>
-</div>
-<div class="tanda-bahaya">⚠️</div>
-<div>${gambarAnak}</div>
-`,
-isi: "Ada zat berbahaya yang dapat disamarkan atau ditawarkan seolah-olah seperti permen dan makanan biasa. Kita tidak boleh menerima atau memakan sesuatu yang tidak dikenal dari orang lain.",
-peringatan: `<div class="peringatan">⚠️ Tidak semua permen berbahaya. Namun, jangan menerima makanan atau obat yang tidak dikenal. Selalu tanyakan kepada orang tua atau guru.</div>`,
-narasi: "Ada zat berbahaya yang dapat disamarkan atau ditawarkan seolah-olah seperti permen dan makanan biasa. Kita tidak boleh menerima atau memakan sesuatu yang tidak dikenal dari orang lain. Tidak semua permen berbahaya. Selalu tanyakan kepada orang tua atau guru."
-},
-{
-judul: "5. Berani Menolak!",
-visual: `
-<div>${anakMenolak}<p class="teks-karakter">Aku berani menolak!</p></div>
-<div class="tanda-bahaya">🚫</div>
-`,
-isi: "Jika ada orang yang menawarkan obat, permen, atau makanan yang tidak kita kenal, katakan TIDAK dengan tegas. Jangan mengambil atau memakannya. Segera ceritakan kepada orang tua atau guru.",
-peringatan: `<div class="peringatan"><strong>🚫 KATAKAN TIDAK!</strong><br>Jangan menerima pemberian yang mencurigakan. Cari bantuan orang dewasa yang kamu percaya.</div>`,
-narasi: "Jika ada orang yang menawarkan obat, permen, atau makanan yang tidak kita kenal, katakan tidak dengan tegas. Jangan mengambil atau memakannya. Segera ceritakan kepada orang tua atau guru."
-},
-{
-judul: "6. Jadilah Anak Hebat Tanpa Narkoba!",
-visual: `<div>${gambarAnak}<p class="teks-karakter">Aku anak hebat!</p></div><div class="ikon-besar">🏆</div><div class="ikon-besar">🌟</div>`,
-isi: "Ayo isi hari-hari kita dengan belajar, bermain, berolahraga, dan melakukan kegiatan yang bermanfaat. Sayangi diri sendiri dan keluarga. Katakan tidak pada narkoba!",
-peringatan: `<div class="peringatan">💚 Tubuh sehat, pikiran cerdas, masa depan cerah!</div>`,
-narasi: "Ayo isi hari-hari kita dengan belajar, bermain, berolahraga, dan melakukan kegiatan yang bermanfaat. Sayangi diri sendiri dan keluarga. Katakan tidak pada narkoba! Tubuh sehat, pikiran cerdas, masa depan cerah."
+// Menampilkan slide yang dipilih.
+function tampilkanSlide(index) {
+    if (index < 0 || index >= slides.length) return;
+
+    slides.forEach(slide => slide.classList.remove("active"));
+
+    slideSekarang = index;
+    slides[slideSekarang].classList.add("active");
+
+    document.getElementById("progress").textContent =
+        "Slide " + (slideSekarang + 1) + " dari " + slides.length;
+
+    document.getElementById("btnPrev").disabled = slideSekarang === 0;
+    document.getElementById("btnNext").disabled = slideSekarang === slides.length - 1;
+
+    document.getElementById("aksiAkhir").style.display =
+        slideSekarang === slides.length - 1 ? "flex" : "none";
 }
-];
 
-let nomor = 0;
-
-function hentikanSuara() {
-    if ("speechSynthesis" in window) {
-        window.speechSynthesis.cancel();
+// Menghentikan video yang sedang berjalan.
+function hentikanVideo() {
+    if (videoSedangDiputar) {
+        videoSedangDiputar.pause();
+        videoSedangDiputar.currentTime = 0;
+        videoSedangDiputar.loop = false;
+        videoSedangDiputar = null;
     }
 }
 
-function tampilkanAdegan() {
-    const data = adegan[nomor];
+// Menghentikan narasi dan video sekaligus.
+function hentikanProsesSuara() {
+    nomorProses++;
 
-    document.getElementById("judulAdegan").textContent = data.judul;
-    document.getElementById("visual").innerHTML = data.visual;
-    document.getElementById("isi").textContent = data.isi;
-    document.getElementById("peringatan").innerHTML = data.peringatan;
+    if (audioNarasi) {
+        audioNarasi.pause();
+        audioNarasi.currentTime = 0;
+        audioNarasi.onended = null;
+        audioNarasi.onerror = null;
+        audioNarasi = null;
+    }
 
-    document.getElementById("progressBar").style.width =
-        ((nomor + 1) / adegan.length * 100) + "%";
-
-    document.getElementById("nomorAdegan").textContent =
-        "Adegan " + (nomor + 1) + " dari " + adegan.length;
-
-    document.getElementById("btnSebelumnya").disabled = nomor === 0;
-
-    const selesai = nomor === adegan.length - 1;
-
-    document.getElementById("btnBerikutnya").style.display =
-        selesai ? "none" : "inline-block";
-
-    document.getElementById("btnKuis").style.display =
-        selesai ? "inline-block" : "none";
-
-    document.getElementById("btnPercakapan").style.display =
-        selesai ? "inline-block" : "none";
-
-    hentikanSuara();
+    hentikanVideo();
 }
 
+// Memulai narasi dan video pada slide yang sedang terbuka.
+function dengarkanPenjelasan() {
+    hentikanProsesSuara();
+
+    const proses = nomorProses;
+    const nomorAudio = slideSekarang + 1;
+
+    // Mengambil video dari slide aktif.
+    videoSedangDiputar = slides[slideSekarang].querySelector("video");
+
+    if (videoSedangDiputar) {
+        videoSedangDiputar.pause();
+        videoSedangDiputar.currentTime = 0;
+        videoSedangDiputar.muted = true;
+        videoSedangDiputar.loop = true;
+
+        // Video akan berulang sampai narasi selesai.
+        const janjiVideo = videoSedangDiputar.play();
+        if (janjiVideo) {
+            janjiVideo.catch(() => {
+                console.log("Video tidak dapat diputar secara otomatis.");
+            });
+        }
+    }
+
+    // Memutar file narasi sesuai nomor slide.
+    audioNarasi = new Audio("suara-narkoba-" + nomorAudio + ".mp3");
+    audioNarasi.volume = 1;
+
+    audioNarasi.onended = function() {
+        if (proses !== nomorProses) return;
+
+        hentikanVideo();
+        audioNarasi = null;
+
+        // Setelah narasi selesai, pindah dan putar slide berikutnya otomatis.
+        if (slideSekarang < slides.length - 1) {
+            setTimeout(() => {
+                if (proses !== nomorProses) return;
+
+                tampilkanSlide(slideSekarang + 1);
+                dengarkanPenjelasan();
+            }, 700);
+        }
+    };
+
+    audioNarasi.onerror = function() {
+        if (proses !== nomorProses) return;
+
+        hentikanVideo();
+        audioNarasi = null;
+        alert("Audio tidak ditemukan. Pastikan file suara-narkoba-" +
+              nomorAudio + ".mp3 berada satu folder dengan animasi-narkoba.html.");
+    };
+
+    audioNarasi.play().catch(() => {
+        if (proses !== nomorProses) return;
+
+        hentikanVideo();
+        audioNarasi = null;
+        alert("Suara belum bisa diputar. Periksa file suara-narkoba-" +
+              nomorAudio + ".mp3 dan coba tekan Dengarkan Penjelasan lagi.");
+    });
+}
+
+// Menjeda narasi dan video.
+function berhentikanSuara() {
+    if (audioNarasi && !audioNarasi.paused) {
+        audioNarasi.pause();
+    }
+
+    if (videoSedangDiputar && !videoSedangDiputar.paused) {
+        videoSedangDiputar.pause();
+    }
+}
+
+// Melanjutkan narasi dan video dari posisi terakhir.
+function bunyikanSuara() {
+    if (audioNarasi && audioNarasi.paused) {
+        audioNarasi.play().catch(() => {
+            alert("Suara belum bisa dilanjutkan. Tekan Dengarkan Penjelasan.");
+        });
+
+        if (videoSedangDiputar && videoSedangDiputar.paused) {
+            videoSedangDiputar.play().catch(() => {
+                console.log("Video tidak dapat dilanjutkan.");
+            });
+        }
+    } else if (!audioNarasi) {
+        dengarkanPenjelasan();
+    }
+}
+
+// Tombol Berikutnya: langsung memulai narasi dan video slide berikutnya.
 function berikutnya() {
-    if (nomor < adegan.length - 1) {
-        nomor++;
-        tampilkanAdegan();
+    if (slideSekarang < slides.length - 1) {
+        hentikanProsesSuara();
+        tampilkanSlide(slideSekarang + 1);
+        dengarkanPenjelasan();
     }
 }
 
+// Tombol Sebelumnya: langsung memulai narasi dan video slide sebelumnya.
 function sebelumnya() {
-    if (nomor > 0) {
-        nomor--;
-        tampilkanAdegan();
+    if (slideSekarang > 0) {
+        hentikanProsesSuara();
+        tampilkanSlide(slideSekarang - 1);
+        dengarkanPenjelasan();
     }
 }
 
-function putarSuara() {
-    if (!("speechSynthesis" in window)) {
-        alert("Browser belum mendukung suara.");
-        return;
-    }
-
-    hentikanSuara();
-
-    const suara = new SpeechSynthesisUtterance(adegan[nomor].narasi);
-    suara.lang = "id-ID";
-    suara.rate = 0.85;
-    suara.pitch = 1.1;
-
-    window.speechSynthesis.speak(suara);
-}
-
-tampilkanAdegan();
+// Saat halaman pertama kali dibuka, tampilkan slide pertama.
+// Narasi dimulai setelah tombol Dengarkan Penjelasan ditekan pertama kali.
+tampilkanSlide(0);
 </script>
 
 </body>
 </html>
-```
