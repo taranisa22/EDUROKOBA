@@ -1,4 +1,4 @@
-```html
+
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -14,10 +14,7 @@
     font-family: Arial, sans-serif;
 }
 
-body {
-    background: #f0f7ed;
-    color: #294333;
-}
+body { background: #f0f7ed; color: #294333; }
 
 header {
     background: linear-gradient(120deg, #10552d, #23834a);
@@ -26,13 +23,8 @@ header {
     padding: 23px;
 }
 
-header h1 {
-    font-size: 27px;
-}
-
-header p {
-    margin-top: 7px;
-}
+header h1 { font-size: 27px; }
+header p { margin-top: 7px; }
 
 .container {
     max-width: 800px;
@@ -71,6 +63,45 @@ header p {
     margin-bottom: 20px;
 }
 
+.pengaturan-audio {
+    background: #f0f8f1;
+    border: 1px solid #c9dfce;
+    border-radius: 15px;
+    padding: 15px;
+    margin-bottom: 22px;
+    text-align: center;
+}
+
+.pengaturan-audio h3 {
+    color: #10552d;
+    margin-bottom: 10px;
+}
+
+.tombol-audio {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.tombol-audio button {
+    padding: 11px 17px;
+    border: none;
+    border-radius: 25px;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+#tombolMainkan { background: #168044; color: white; }
+#tombolMatikan { background: #d9534f; color: white; }
+
+#statusAudio {
+    margin-top: 10px;
+    font-size: 13px;
+    color: #526b58;
+}
+
 .garis {
     height: 10px;
     background: #d8e9d8;
@@ -81,7 +112,7 @@ header p {
 
 .progres {
     height: 100%;
-    width: 10%;
+    width: 0%;
     background: #219653;
     transition: .3s;
 }
@@ -96,8 +127,22 @@ header p {
     font-size: 21px;
     line-height: 1.5;
     color: #10552d;
-    margin-bottom: 20px;
+    margin-bottom: 15px;
 }
+
+.tombol-bacakan {
+    background: #23834a;
+    color: white;
+    border: none;
+    padding: 11px 20px;
+    border-radius: 25px;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-bottom: 18px;
+}
+
+.tombol-bacakan:hover { background: #10552d; }
 
 .pilihan {
     display: flex;
@@ -149,15 +194,8 @@ header p {
     font-weight: bold;
 }
 
-.hasil-benar {
-    background: #dff6e5;
-    color: #146b32;
-}
-
-.hasil-salah {
-    background: #fff0e5;
-    color: #9b4c16;
-}
+.hasil-benar { background: #dff6e5; color: #146b32; }
+.hasil-salah { background: #fff0e5; color: #9b4c16; }
 
 .tombol {
     display: flex;
@@ -179,9 +217,7 @@ header p {
     text-decoration: none;
 }
 
-.btn:hover {
-    background: #23834a;
-}
+.btn:hover { background: #23834a; }
 
 .btn:disabled {
     background: #aab9ad;
@@ -199,14 +235,8 @@ header p {
 }
 
 @keyframes muncul {
-    from {
-        opacity: 0;
-        transform: translateY(20px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
 }
 
 .emoji-hasil {
@@ -216,12 +246,8 @@ header p {
 }
 
 @keyframes goyang {
-    0%, 100% {
-        transform: rotate(-8deg) scale(1);
-    }
-    50% {
-        transform: rotate(8deg) scale(1.15);
-    }
+    0%, 100% { transform: rotate(-8deg) scale(1); }
+    50% { transform: rotate(8deg) scale(1.15); }
 }
 
 .lingkaran-nilai {
@@ -243,10 +269,7 @@ header p {
     font-weight: bold;
 }
 
-.label-nilai {
-    font-size: 14px;
-    color: #526b58;
-}
+.label-nilai { font-size: 14px; color: #526b58; }
 
 .rincian {
     display: grid;
@@ -267,13 +290,8 @@ header p {
     margin-bottom: 5px;
 }
 
-.benar-hasil {
-    color: #168044;
-}
-
-.salah-hasil {
-    color: #d9534f;
-}
+.benar-hasil { color: #168044; }
+.salah-hasil { color: #d9534f; }
 
 .pesan-akhir {
     line-height: 1.7;
@@ -302,30 +320,12 @@ footer {
 }
 
 @media(max-width:600px) {
-    .container {
-        padding: 12px;
-    }
-
-    .judul {
-        font-size: 23px;
-    }
-
-    .kartu {
-        padding: 18px;
-    }
-
-    .pertanyaan {
-        font-size: 19px;
-    }
-
-    .lingkaran-nilai {
-        width: 145px;
-        height: 145px;
-    }
-
-    .nilai {
-        font-size: 40px;
-    }
+    .container { padding: 12px; }
+    .judul { font-size: 23px; }
+    .kartu { padding: 18px; }
+    .pertanyaan { font-size: 19px; }
+    .lingkaran-nilai { width: 145px; height: 145px; }
+    .nilai { font-size: 40px; }
 }
 </style>
 </head>
@@ -343,13 +343,29 @@ footer {
 
     <p class="pembuka">
         Hore! Kamu sudah belajar tentang bahaya narkoba.
-        Sekarang, ayo jawab pertanyaan berikut untuk menguji pemahamanmu!
+        Sekarang, yuk uji pemahamanmu dengan menjawab 6 pertanyaan berikut!
     </p>
 
     <div class="kartu" id="halamanKuis">
 
+        <div class="pengaturan-audio">
+            <h3>🎵 Pengaturan Musik Kuis</h3>
+
+            <div class="tombol-audio">
+                <button id="tombolMainkan" onclick="mainkanMusik()">
+                    ▶ Mainkan Musik
+                </button>
+
+                <button id="tombolMatikan" onclick="matikanMusik()">
+                    🔇 Matikan Musik
+                </button>
+            </div>
+
+            <p id="statusAudio">Musik sedang mati.</p>
+        </div>
+
         <div class="info">
-            <span id="nomorSoal">Soal 1 dari 10</span>
+            <span id="nomorSoal">Soal 1 dari 6</span>
             <span id="nilaiSementara">Nilai: 0</span>
         </div>
 
@@ -360,6 +376,10 @@ footer {
         <p class="nomor" id="labelSoal">PERTANYAAN 1</p>
 
         <h3 class="pertanyaan" id="pertanyaan"></h3>
+
+        <button class="tombol-bacakan" onclick="bacakanSoal()">
+            🔊 Bacakan Soal
+        </button>
 
         <div class="pilihan" id="pilihan"></div>
 
@@ -376,7 +396,6 @@ footer {
     <div id="halamanHasil">
 
         <div class="emoji-hasil" id="emojiHasil">🏆</div>
-
         <h2 id="judulHasil">Hebat Sekali!</h2>
 
         <div class="lingkaran-nilai">
@@ -400,10 +419,7 @@ footer {
 
         <div class="tombol">
             <button class="btn" onclick="ulangKuis()">🔄 Ulangi Kuis</button>
-
-            <a class="btn" href="materi.html">
-                📚 Kembali ke Materi
-            </a>
+            <a class="btn" href="materi.html">📚 Kembali ke Materi</a>
         </div>
 
     </div>
@@ -418,37 +434,52 @@ footer {
 
 <script>
 
-// =====================================
-// PENGATURAN AUDIO
-// =====================================
+/* MUSIK LATAR */
+const musikLatar = new Audio("musik-edurokoba.wav");
+musikLatar.loop = true;
+musikLatar.volume = 0.35;
 
-let audioContext;
-let musikTimer = null;
-let nadaMusik = 0;
+/* FILE SUARA SOAL NARKOBA */
+const suaraSoal = [
+    new Audio("soal-narkoba-1.mp3"),
+    new Audio("soal-narkoba-2.mp3"),
+    new Audio("soal-narkoba-3.mp3"),
+    new Audio("soal-narkoba-4.mp3"),
+    new Audio("soal-narkoba-5.mp3"),
+    new Audio("soal-narkoba-6.mp3")
+];
+
+/* FILE JAWABAN BENAR DAN SALAH DARI KUIS ROKOK */
+const audioBenar = new Audio("jawaban-benar.mp3");
+const audioSalah = new Audio("jawaban-salah.mp3");
+
+audioBenar.volume = 1;
+audioSalah.volume = 1;
+
+let audioContext = null;
 
 function siapkanAudio() {
-    if (!audioContext) {
-        const AudioContextClass =
-            window.AudioContext || window.webkitAudioContext;
+    const AudioClass = window.AudioContext || window.webkitAudioContext;
+    if (!AudioClass) return false;
 
-        if (!AudioContextClass) return false;
-
-        audioContext = new AudioContextClass();
-    }
-
-    if (audioContext.state === "suspended") {
-        audioContext.resume();
-    }
-
+    if (!audioContext) audioContext = new AudioClass();
     return true;
 }
 
-// Memainkan satu nada
-function bunyikanNada(frekuensi, durasi, jenis = "sine", volume = 0.08, jeda = 0) {
-    if (!siapkanAudio()) return;
+async function aktifkanAudio() {
+    if (!siapkanAudio()) return false;
+
+    if (audioContext.state === "suspended") {
+        await audioContext.resume();
+    }
+
+    return audioContext.state === "running";
+}
+
+function bunyikanNada(frekuensi, durasi, jenis = "sine", volume = 0.12, jeda = 0) {
+    if (!audioContext || audioContext.state !== "running") return;
 
     const waktu = audioContext.currentTime + jeda;
-
     const oscillator = audioContext.createOscillator();
     const gain = audioContext.createGain();
 
@@ -466,190 +497,178 @@ function bunyikanNada(frekuensi, durasi, jenis = "sine", volume = 0.08, jeda = 0
     oscillator.stop(waktu + durasi + 0.05);
 }
 
-// Musik latar ceria
-function mulaiMusik() {
-    if (musikTimer !== null) return;
-    if (!siapkanAudio()) return;
-
-    const melodi = [
-        523.25, 659.25, 783.99, 659.25,
-        587.33, 698.46, 783.99, 698.46,
-        523.25, 659.25, 783.99, 880
-    ];
-
-    musikTimer = setInterval(() => {
-        if (!audioContext || audioContext.state !== "running") return;
-
-        const nada = melodi[nadaMusik % melodi.length];
-
-        bunyikanNada(nada, 0.35, "sine", 0.018);
-
-        nadaMusik++;
-    }, 420);
-}
-
-// Menghentikan musik latar
-function hentikanMusik() {
-    if (musikTimer !== null) {
-        clearInterval(musikTimer);
-        musikTimer = null;
-    }
-
-    nadaMusik = 0;
-}
-
-// Suara jawaban benar
-function suaraBenar() {
-    if (!siapkanAudio()) return;
-
-    bunyikanNada(523.25, 0.18, "sine", 0.12, 0);
-    bunyikanNada(659.25, 0.18, "sine", 0.12, 0.16);
-    bunyikanNada(783.99, 0.28, "sine", 0.14, 0.32);
-    bunyikanNada(1046.50, 0.35, "sine", 0.12, 0.52);
-}
-
-// Suara jawaban salah
-function suaraSalah() {
-    if (!siapkanAudio()) return;
-
-    bunyikanNada(392, 0.22, "triangle", 0.10, 0);
-    bunyikanNada(329.63, 0.25, "triangle", 0.10, 0.20);
-    bunyikanNada(392, 0.30, "triangle", 0.08, 0.43);
-}
-
-// Suara ketika kuis selesai
-function suaraSelesai() {
-    if (!siapkanAudio()) return;
-
-    const melodiSelesai = [
-        [523.25, 0],
-        [659.25, 0.18],
-        [783.99, 0.36],
-        [1046.50, 0.54],
-        [783.99, 0.78],
-        [1046.50, 1.00],
-        [1318.51, 1.25]
-    ];
-
-    melodiSelesai.forEach(([frekuensi, jeda]) => {
-        bunyikanNada(frekuensi, 0.35, "sine", 0.13, jeda);
+/* HENTIKAN SEMUA SUARA KUIS */
+function hentikanSuaraKuis() {
+    suaraSoal.forEach(audio => {
+        audio.pause();
+        audio.currentTime = 0;
     });
+
+    audioBenar.pause();
+    audioBenar.currentTime = 0;
+
+    audioSalah.pause();
+    audioSalah.currentTime = 0;
+
+    if ("speechSynthesis" in window) {
+        window.speechSynthesis.cancel();
+    }
 }
 
-// =====================================
-// DAFTAR PERTANYAAN
-// =====================================
+/* MEMUTAR SUARA SOAL */
+async function bacakanSoal() {
+    if (sudahMenjawab) return;
 
+    hentikanSuaraKuis();
+
+    const audio = suaraSoal[nomor];
+
+    try {
+        await audio.play();
+    } catch (error) {
+        document.getElementById("statusAudio").textContent =
+            "Suara soal belum bisa diputar. Periksa nama dan lokasi file MP3.";
+    }
+}
+
+/* MEMUTAR SUARA JAWABAN BENAR */
+async function suaraBenar() {
+    hentikanSuaraKuis();
+
+    try {
+        await audioBenar.play();
+    } catch (error) {
+        document.getElementById("statusAudio").textContent =
+            "File jawaban-benar.mp3 belum bisa diputar. Periksa lokasi file.";
+    }
+}
+
+/* MEMUTAR SUARA JAWABAN SALAH */
+async function suaraSalah() {
+    hentikanSuaraKuis();
+
+    try {
+        await audioSalah.play();
+    } catch (error) {
+        document.getElementById("statusAudio").textContent =
+            "File jawaban-salah.mp3 belum bisa diputar. Periksa lokasi file.";
+    }
+}
+
+/* SUARA HASIL KUIS */
+function bicara(teks) {
+    if (!("speechSynthesis" in window)) return;
+
+    window.speechSynthesis.cancel();
+
+    const ucapan = new SpeechSynthesisUtterance(teks);
+    ucapan.lang = "id-ID";
+    ucapan.rate = 0.95;
+    ucapan.pitch = 1.15;
+    ucapan.volume = 1;
+
+    window.speechSynthesis.speak(ucapan);
+}
+
+async function suaraSelesai() {
+    await aktifkanAudio();
+
+    bunyikanNada(523.25, 0.20, "sine", 0.16, 0);
+    bunyikanNada(659.25, 0.20, "sine", 0.16, 0.20);
+    bunyikanNada(783.99, 0.25, "sine", 0.17, 0.40);
+    bunyikanNada(1046.50, 0.45, "sine", 0.18, 0.65);
+
+    bicara("Selamat! Kamu sudah menyelesaikan kuis bahaya narkoba. Terus jaga kesehatan dan jauhi narkoba!");
+}
+
+/* MUSIK LATAR */
+async function mainkanMusik() {
+    try {
+        await musikLatar.play();
+
+        document.getElementById("statusAudio").textContent =
+            "🎵 Musik sedang dimainkan.";
+    } catch (error) {
+        document.getElementById("statusAudio").textContent =
+            "Musik belum bisa diputar. Pastikan file musik-edurokoba.wav berada satu folder dengan kuis-narkoba.html.";
+    }
+}
+
+function matikanMusik() {
+    musikLatar.pause();
+    musikLatar.currentTime = 0;
+
+    document.getElementById("statusAudio").textContent =
+        "🔇 Musik sedang mati.";
+}
+
+/* 6 SOAL KUIS BAHAYA NARKOBA */
 const soal = [
     {
-        tanya: "Apa yang dimaksud dengan narkoba?",
+        tanya: "Apa kepanjangan dari kata narkoba?",
         pilihan: [
-            "Zat yang dapat memengaruhi kerja otak dan tubuh",
-            "Makanan sehat untuk tubuh",
-            "Minuman yang menambah tenaga",
-            "Vitamin untuk anak-anak"
+            "Narkotika, Psikotropika, dan Bahan Adiktif",
+            "Narkotika, Protein, dan Bahan Alami",
+            "Nutrisi, Psikologi, dan Bahan Aktif",
+            "Narkotika, Penyakit, dan Bahan Alami"
         ],
         benar: 0,
-        penjelasan: "Benar! Narkoba adalah istilah untuk narkotika, psikotropika, dan bahan adiktif lainnya yang dapat memengaruhi kerja otak dan tubuh."
+        penjelasan: "Narkoba merupakan singkatan dari narkotika, psikotropika, dan bahan adiktif lainnya."
     },
     {
-        tanya: "Apa salah satu dampak penyalahgunaan narkoba?",
+        tanya: "Berikut ini yang termasuk tiga kelompok narkoba adalah ...",
         pilihan: [
-            "Tubuh selalu menjadi sehat",
-            "Dapat merusak kesehatan dan fungsi otak",
-            "Membuat tubuh kebal penyakit",
-            "Membuat belajar selalu lebih mudah"
+            "Vitamin, protein, dan mineral",
+            "Narkotika, psikotropika, dan bahan adiktif lainnya",
+            "Karbohidrat, lemak, dan air",
+            "Obat, makanan, dan minuman"
         ],
         benar: 1,
-        penjelasan: "Tepat! Penyalahgunaan narkoba dapat mengganggu kesehatan, fungsi otak, dan kehidupan seseorang."
+        penjelasan: "Narkoba terdiri dari tiga kelompok, yaitu narkotika, psikotropika, dan bahan adiktif lainnya."
     },
     {
-        tanya: "Organ tubuh apa yang sangat terpengaruh oleh narkoba?",
+        tanya: "Apa yang dapat terjadi jika narkoba disalahgunakan?",
+        pilihan: [
+            "Tubuh menjadi lebih kuat",
+            "Ingatan semakin tajam",
+            "Dapat menyebabkan ketergantungan dan merusak kesehatan",
+            "Membuat tubuh selalu sehat"
+        ],
+        benar: 2,
+        penjelasan: "Penyalahgunaan narkoba dapat menyebabkan ketergantungan, merusak kesehatan, dan mengganggu masa depan."
+    },
+    {
+        tanya: "Organ tubuh yang sangat terpengaruh oleh penyalahgunaan narkoba adalah ...",
         pilihan: [
             "Rambut",
+            "Kulit",
             "Kuku",
-            "Otak",
-            "Kulit luar saja"
-        ],
-        benar: 2,
-        penjelasan: "Hore! Otak merupakan salah satu organ yang dapat terkena dampak narkoba karena narkoba dapat memengaruhi sistem saraf."
-    },
-    {
-        tanya: "Bagaimana jika ada orang tidak dikenal menawarkan permen atau makanan yang mencurigakan?",
-        pilihan: [
-            "Langsung memakannya",
-            "Menerimanya tanpa bertanya",
-            "Membagikannya kepada teman",
-            "Menolak dan memberi tahu orang tua atau guru"
+            "Otak"
         ],
         benar: 3,
-        penjelasan: "Benar sekali! Jangan menerima atau mengonsumsi makanan dan permen yang tidak jelas asalnya. Beri tahu orang tua atau guru."
+        penjelasan: "Narkoba dapat mengganggu kerja otak sehingga memengaruhi ingatan, kemampuan berpikir, perasaan, dan perilaku."
     },
     {
-        tanya: "Apakah semua permen mengandung narkoba?",
+        tanya: "Apa akibat berbahaya dari penyalahgunaan narkoba yang sudah parah?",
         pilihan: [
-            "Ya, semua permen berbahaya",
-            "Tidak, tetapi kita harus berhati-hati terhadap makanan yang tidak jelas asalnya",
-            "Semua permen mengandung obat",
-            "Permen tidak boleh dimakan anak-anak"
-        ],
-        benar: 1,
-        penjelasan: "Pintar! Tidak semua permen berbahaya. Namun, jangan menerima makanan atau permen dari orang yang tidak dikenal tanpa izin orang tua atau guru."
-    },
-    {
-        tanya: "Apa yang harus dilakukan jika seseorang menawarkan obat yang tidak dikenal?",
-        pilihan: [
-            "Langsung meminumnya",
-            "Mencobanya sedikit",
-            "Menolak dan bertanya kepada orang tua atau guru",
-            "Menyimpannya untuk nanti"
-        ],
-        benar: 2,
-        penjelasan: "Hebat! Jangan mengonsumsi obat yang tidak dikenal. Tanyakan kepada orang tua, guru, atau tenaga kesehatan."
-    },
-    {
-        tanya: "Mengapa kita harus menjauhi narkoba?",
-        pilihan: [
-            "Karena dapat membahayakan kesehatan dan masa depan",
-            "Karena membuat kita tidak boleh bermain",
-            "Karena membuat kita tidak boleh belajar",
-            "Karena membuat kita tidak boleh berteman"
+            "Keracunan, kerusakan organ tubuh, gangguan pernapasan, bahkan kematian",
+            "Tubuh menjadi semakin sehat",
+            "Daya ingat menjadi lebih baik",
+            "Terhindar dari penyakit"
         ],
         benar: 0,
-        penjelasan: "Betul! Narkoba yang disalahgunakan dapat membahayakan kesehatan, pendidikan, dan masa depan."
+        penjelasan: "Penyalahgunaan narkoba dapat menyebabkan keracunan, kerusakan organ, gangguan pernapasan, gangguan jantung, bahkan kematian."
     },
     {
-        tanya: "Siapa yang sebaiknya kita beri tahu jika ada orang menawarkan sesuatu yang mencurigakan?",
+        tanya: "Apa yang sebaiknya dilakukan jika ada orang yang menawarkan narkoba kepada kita?",
         pilihan: [
-            "Tidak perlu memberi tahu siapa pun",
-            "Orang tua atau guru",
-            "Orang yang menawarkan barang tersebut",
-            "Teman yang tidak dikenal"
+            "Menerimanya agar tidak mengecewakan",
+            "Menolak dengan tegas dan melaporkannya kepada orang tua atau guru",
+            "Mencobanya sedikit saja",
+            "Menyimpannya untuk nanti"
         ],
         benar: 1,
-        penjelasan: "Benar! Ceritakan kepada orang tua atau guru agar mereka dapat membantu melindungi kita."
-    },
-    {
-        tanya: "Apa yang sebaiknya dilakukan jika teman mengajak mencoba narkoba?",
-        pilihan: [
-            "Mengikuti ajakannya",
-            "Mencoba sekali saja",
-            "Menolak dengan tegas dan menjauhinya",
-            "Mengajak teman lain ikut mencoba"
-        ],
-        benar: 2,
-        penjelasan: "Keren! Berani menolak ajakan mencoba narkoba dan menjauhi hal-hal yang membahayakan diri."
-    },
-    {
-        tanya: "Kegiatan apa yang baik untuk mengisi waktu luang?",
-        pilihan: [
-            "Mencoba obat sembarangan",
-            "Mengikuti ajakan orang tidak dikenal",
-            "Menyimpan barang mencurigakan",
-            "Berolahraga, membaca, dan bermain bersama teman"
-        ],
-        benar: 3,
-        penjelasan: "Luar biasa! Kegiatan positif seperti olahraga, membaca, dan bermain dapat membantu kita menjalani hidup sehat."
+        penjelasan: "Kita harus berani menolak narkoba, memilih pergaulan yang baik, mengikuti kegiatan positif, dan bercerita kepada orang tua atau guru jika ada yang menawarkan narkoba."
     }
 ];
 
@@ -657,13 +676,10 @@ let nomor = 0;
 let skor = 0;
 let sudahMenjawab = false;
 
-// =====================================
-// MENAMPILKAN PERTANYAAN
-// =====================================
-
 function tampilkanSoal() {
-
     sudahMenjawab = false;
+
+    hentikanSuaraKuis();
 
     const data = soal[nomor];
 
@@ -671,7 +687,7 @@ function tampilkanSoal() {
         "Soal " + (nomor + 1) + " dari " + soal.length;
 
     document.getElementById("nilaiSementara").textContent =
-        "Nilai: " + skor;
+        "Nilai: " + Math.round((skor / soal.length) * 100);
 
     document.getElementById("labelSoal").textContent =
         "PERTANYAAN " + (nomor + 1);
@@ -683,11 +699,9 @@ function tampilkanSoal() {
         ((nomor + 1) / soal.length * 100) + "%";
 
     const tempatPilihan = document.getElementById("pilihan");
-
     tempatPilihan.innerHTML = "";
 
     data.pilihan.forEach((jawaban, index) => {
-
         const tombol = document.createElement("button");
 
         tombol.textContent =
@@ -698,35 +712,32 @@ function tampilkanSoal() {
         };
 
         tempatPilihan.appendChild(tombol);
-
     });
 
     document.getElementById("hasilJawaban").style.display = "none";
-
     document.getElementById("btnLanjut").disabled = true;
 
     document.getElementById("btnLanjut").textContent =
         nomor === soal.length - 1 ? "Lihat Hasil 🏆" : "Soal Berikutnya →";
+
+    /* COBA PUTAR SUARA SOAL OTOMATIS */
+    setTimeout(function() {
+        if (!sudahMenjawab) {
+            bacakanSoal();
+        }
+    }, 500);
 }
 
-// =====================================
-// MEMERIKSA JAWABAN
-// =====================================
-
-function periksaJawaban(pilihanDipilih) {
-
+async function periksaJawaban(pilihanDipilih) {
     if (sudahMenjawab) return;
 
     sudahMenjawab = true;
-
-    // Musik dimulai setelah siswa memilih jawaban
-    mulaiMusik();
+    hentikanSuaraKuis();
 
     const data = soal[nomor];
     const semuaTombol = document.querySelectorAll("#pilihan button");
 
     semuaTombol.forEach((tombol, index) => {
-
         tombol.disabled = true;
 
         if (index === data.benar) {
@@ -736,131 +747,99 @@ function periksaJawaban(pilihanDipilih) {
         if (index === pilihanDipilih && pilihanDipilih !== data.benar) {
             tombol.classList.add("salah");
         }
-
     });
 
     const hasil = document.getElementById("hasilJawaban");
-
     hasil.style.display = "block";
 
     if (pilihanDipilih === data.benar) {
-
-        skor += 10;
-
-        suaraBenar();
+        skor++;
 
         hasil.className = "hasil-jawaban hasil-benar";
-
         hasil.innerHTML =
-            "🎉 HORE! JAWABAN KAMU BENAR!<br>" + data.penjelasan;
+            "🎉 HORE! KAMU HEBAT!<br>" + data.penjelasan;
+
+        await suaraBenar();
 
     } else {
-
-        suaraSalah();
-
         hasil.className = "hasil-jawaban hasil-salah";
-
         hasil.innerHTML =
-            "🌻 YUK, JANGAN MENYERAH!<br>" +
+            "🌻 UPS! SALAH, JANGAN MENYERAH!<br>" +
             "Jawaban yang benar adalah: " +
             data.pilihan[data.benar] +
             ".<br>" + data.penjelasan;
 
+        await suaraSalah();
     }
 
     document.getElementById("nilaiSementara").textContent =
-        "Nilai: " + skor;
+        "Nilai: " + Math.round((skor / soal.length) * 100);
 
     document.getElementById("btnLanjut").disabled = false;
 }
 
-// =====================================
-// MENUJU SOAL BERIKUTNYA
-// =====================================
-
 function lanjutSoal() {
-
     if (!sudahMenjawab) return;
 
+    hentikanSuaraKuis();
+
     if (nomor < soal.length - 1) {
-
         nomor++;
-
         tampilkanSoal();
-
     } else {
-
         tampilkanHasil();
-
     }
 }
 
-// =====================================
-// MENAMPILKAN HASIL KUIS
-// =====================================
-
-function tampilkanHasil() {
-
-    hentikanMusik();
-    suaraSelesai();
+async function tampilkanHasil() {
+    matikanMusik();
+    hentikanSuaraKuis();
 
     document.getElementById("halamanKuis").style.display = "none";
-
     document.getElementById("halamanHasil").style.display = "block";
 
-    const jumlahBenar = skor / 10;
+    const jumlahBenar = skor;
     const jumlahSalah = soal.length - jumlahBenar;
+    const nilaiAkhir = Math.round((skor / soal.length) * 100);
 
-    document.getElementById("nilaiAkhir").textContent = skor;
+    document.getElementById("nilaiAkhir").textContent = nilaiAkhir;
     document.getElementById("jumlahBenar").textContent = jumlahBenar;
     document.getElementById("jumlahSalah").textContent = jumlahSalah;
 
-    if (skor >= 80) {
-
+    if (nilaiAkhir >= 80) {
         document.getElementById("emojiHasil").textContent = "🏆🎉";
-
         document.getElementById("judulHasil").textContent =
             "HORE! KAMU HEBAT!";
-
         document.getElementById("pesanHasil").textContent =
             "Kamu sudah memahami banyak hal tentang bahaya narkoba. Terus pertahankan pengetahuanmu dan jadilah anak yang sehat serta berani menjauhi narkoba!";
 
-    } else if (skor >= 50) {
-
+    } else if (nilaiAkhir >= 50) {
         document.getElementById("emojiHasil").textContent = "😊🌟";
-
         document.getElementById("judulHasil").textContent =
             "BAGUS! TERUS BELAJAR!";
-
         document.getElementById("pesanHasil").textContent =
             "Kamu sudah berusaha dengan baik. Yuk, pelajari kembali materi bahaya narkoba agar pemahamanmu semakin meningkat!";
 
     } else {
-
         document.getElementById("emojiHasil").textContent = "💪🌻";
-
         document.getElementById("judulHasil").textContent =
             "JANGAN MENYERAH!";
-
         document.getElementById("pesanHasil").textContent =
             "Tidak apa-apa, kamu masih bisa belajar lagi. Ayo ulangi kuis dan pelajari kembali materi bahaya narkoba!";
     }
+
+    await suaraSelesai();
 }
 
-// =====================================
-// MENGULANGI KUIS
-// =====================================
-
 function ulangKuis() {
-
-    hentikanMusik();
+    matikanMusik();
+    hentikanSuaraKuis();
 
     nomor = 0;
     skor = 0;
     sudahMenjawab = false;
 
     document.getElementById("halamanKuis").style.display = "block";
-
     document.getElementById("halamanHasil").style.display = "none";
 
     tampilkanSoal();
@@ -872,4 +851,3 @@ tampilkanSoal();
 
 </body>
 </html>
-```

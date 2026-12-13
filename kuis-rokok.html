@@ -1,4 +1,4 @@
-```html
+
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -122,7 +122,7 @@ header p { margin-top: 7px; }
 
 .progres {
     height: 100%;
-    width: 10%;
+    width: 0%;
     background: #219653;
     transition: .3s;
 }
@@ -137,7 +137,23 @@ header p { margin-top: 7px; }
     font-size: 21px;
     line-height: 1.5;
     color: #10552d;
-    margin-bottom: 20px;
+    margin-bottom: 15px;
+}
+
+.tombol-bacakan {
+    background: #23834a;
+    color: white;
+    border: none;
+    padding: 11px 20px;
+    border-radius: 25px;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-bottom: 18px;
+}
+
+.tombol-bacakan:hover {
+    background: #10552d;
 }
 
 .pilihan {
@@ -360,7 +376,7 @@ footer {
 
     <p class="pembuka">
         Hore! Kamu sudah belajar tentang bahaya rokok.
-        Sekarang, yuk uji pemahamanmu dengan menjawab pertanyaan berikut!
+        Sekarang, yuk uji pemahamanmu dengan menjawab 6 pertanyaan berikut!
     </p>
 
     <div class="kartu" id="halamanKuis">
@@ -382,7 +398,7 @@ footer {
         </div>
 
         <div class="info">
-            <span id="nomorSoal">Soal 1 dari 10</span>
+            <span id="nomorSoal">Soal 1 dari 6</span>
             <span id="nilaiSementara">Nilai: 0</span>
         </div>
 
@@ -393,6 +409,10 @@ footer {
         <p class="nomor" id="labelSoal">PERTANYAAN 1</p>
 
         <h3 class="pertanyaan" id="pertanyaan"></h3>
+
+        <button class="tombol-bacakan" onclick="bacakanSoal()">
+            🔊 Bacakan Soal
+        </button>
 
         <div class="pilihan" id="pilihan"></div>
 
@@ -450,9 +470,32 @@ footer {
 </footer>
 
 <script>
+
+/* MUSIK LATAR KUIS */
 const musikLatar = new Audio("musik-edurokoba.wav");
 musikLatar.loop = true;
 musikLatar.volume = 0.35;
+
+/* FILE SUARA SOAL DARI ELEVENLABS */
+const suaraSoal = [
+    new Audio("soal-rokok-1.mp3"),
+    new Audio("soal-rokok-2.mp3"),
+    new Audio("soal-rokok-3.mp3"),
+    new Audio("soal-rokok-4.mp3"),
+    new Audio("soal-rokok-5.mp3"),
+    new Audio("soal-rokok-6.mp3")
+];
+
+/* FILE SUARA JAWABAN BENAR DAN SALAH */
+const suaraJawabanBenar = new Audio("jawaban-benar.mp3");
+const suaraJawabanSalah = new Audio("jawaban-salah.mp3");
+
+suaraSoal.forEach(audio => {
+    audio.preload = "auto";
+});
+
+suaraJawabanBenar.preload = "auto";
+suaraJawabanSalah.preload = "auto";
 
 async function mainkanMusik() {
     try {
@@ -474,6 +517,65 @@ function matikanMusik() {
         "🔇 Musik sedang mati.";
 }
 
+/* MENGHENTIKAN SEMUA SUARA KUIS */
+function hentikanSuaraKuis() {
+    suaraSoal.forEach(audio => {
+        audio.pause();
+        audio.currentTime = 0;
+    });
+
+    suaraJawabanBenar.pause();
+    suaraJawabanBenar.currentTime = 0;
+
+    suaraJawabanSalah.pause();
+    suaraJawabanSalah.currentTime = 0;
+
+    if ("speechSynthesis" in window) {
+        window.speechSynthesis.cancel();
+    }
+}
+
+/* MEMUTAR AUDIO SOAL SESUAI NOMOR */
+async function bacakanSoal() {
+    if (sudahMenjawab) return;
+
+    hentikanSuaraKuis();
+
+    const audio = suaraSoal[nomor];
+
+    try {
+        await audio.play();
+    } catch (error) {
+        document.getElementById("statusAudio").textContent =
+            "Suara belum bisa diputar. Periksa file audio-rokok dan coba tekan Bacakan Soal lagi.";
+    }
+}
+
+/* MEMUTAR SUARA JAWABAN BENAR */
+async function suaraBenar() {
+    hentikanSuaraKuis();
+
+    try {
+        await suaraJawabanBenar.play();
+    } catch (error) {
+        document.getElementById("statusAudio").textContent =
+            "Suara jawaban benar belum bisa diputar. Periksa file jawaban-benar.mp3.";
+    }
+}
+
+/* MEMUTAR SUARA JAWABAN SALAH */
+async function suaraSalah() {
+    hentikanSuaraKuis();
+
+    try {
+        await suaraJawabanSalah.play();
+    } catch (error) {
+        document.getElementById("statusAudio").textContent =
+            "Suara jawaban salah belum bisa diputar. Periksa file jawaban-salah.mp3.";
+    }
+}
+
+/* SUARA SAAT KUIS SELESAI TETAP MENGGUNAKAN SUARA OTOMATIS */
 let audioContext = null;
 
 function siapkanAudio() {
@@ -519,151 +621,97 @@ function bunyikanNada(frekuensi, durasi, jenis = "sine", volume = 0.12, jeda = 0
     oscillator.stop(waktu + durasi + 0.05);
 }
 
-function bicara(teks) {
-    if (!("speechSynthesis" in window)) return;
-
-    window.speechSynthesis.cancel();
-
-    const ucapan = new SpeechSynthesisUtterance(teks);
-    ucapan.lang = "id-ID";
-    ucapan.rate = 1;
-    ucapan.pitch = 1.2;
-    ucapan.volume = 1;
-
-    window.speechSynthesis.speak(ucapan);
-}
-
-async function suaraBenar() {
-    if (await aktifkanAudio()) {
-        bunyikanNada(523.25, 0.18, "sine", 0.15, 0);
-        bunyikanNada(659.25, 0.18, "sine", 0.15, 0.16);
-        bunyikanNada(783.99, 0.25, "sine", 0.17, 0.32);
-    }
-
-    bicara("Hore! Jawaban kamu benar! Hebat sekali!");
-}
-
-async function suaraSalah() {
-    if (await aktifkanAudio()) {
-        bunyikanNada(220, 0.45, "square", 0.25, 0);
-    }
-
-    setTimeout(() => {
-        bicara("Tetot! Jangan menyerah!");
-    }, 500);
-}
-
 async function suaraSelesai() {
-    if (await aktifkanAudio()) {
-        bunyikanNada(523.25, 0.20, "sine", 0.16, 0);
-        bunyikanNada(659.25, 0.20, "sine", 0.16, 0.20);
-        bunyikanNada(783.99, 0.25, "sine", 0.17, 0.40);
-        bunyikanNada(1046.50, 0.45, "sine", 0.18, 0.65);
-    }
+    hentikanSuaraKuis();
 
-    bicara("Selamat! Kamu sudah menyelesaikan kuis bahaya rokok. Terus jaga kesehatan!");
+    await aktifkanAudio();
+
+    bunyikanNada(523.25, 0.20, "sine", 0.16, 0);
+    bunyikanNada(659.25, 0.20, "sine", 0.16, 0.20);
+    bunyikanNada(783.99, 0.25, "sine", 0.17, 0.40);
+    bunyikanNada(1046.50, 0.45, "sine", 0.18, 0.65);
+
+    if ("speechSynthesis" in window) {
+        const ucapan = new SpeechSynthesisUtterance(
+            "Selamat! Kamu sudah menyelesaikan kuis bahaya rokok. Terus jaga kesehatan!"
+        );
+
+        ucapan.lang = "id-ID";
+        ucapan.rate = 0.95;
+        ucapan.pitch = 1.15;
+        ucapan.volume = 1;
+
+        window.speechSynthesis.speak(ucapan);
+    }
 }
 
+/* 6 SOAL KUIS BAHAYA ROKOK */
 const soal = [
     {
-        tanya: "Apa yang terkandung dalam asap rokok?",
+        tanya: "Zat dalam rokok yang dapat menyebabkan seseorang mengalami ketergantungan adalah ...",
         pilihan: [
-            "Zat berbahaya yang dapat merusak tubuh",
-            "Vitamin yang dibutuhkan tubuh",
-            "Udara bersih untuk paru-paru",
-            "Air yang menyehatkan"
+            "Vitamin C",
+            "Nikotin",
+            "Protein",
+            "Kalsium"
         ],
-        benar: 0,
-        penjelasan: "Asap rokok mengandung berbagai zat berbahaya yang dapat mengganggu kesehatan tubuh."
-    },
-    {
-        tanya: "Organ tubuh yang paling terkena dampak asap rokok adalah ...",
-        pilihan: ["Tulang", "Paru-paru", "Rambut", "Kuku"],
         benar: 1,
-        penjelasan: "Paru-paru merupakan organ pernapasan yang terkena langsung oleh asap rokok."
-    },
-    {
-        tanya: "Apa dampak merokok terhadap kesehatan paru-paru?",
-        pilihan: [
-            "Membuat paru-paru semakin kuat",
-            "Membuat paru-paru lebih bersih",
-            "Dapat merusak paru-paru",
-            "Membuat napas selalu segar"
-        ],
-        benar: 2,
-        penjelasan: "Zat berbahaya dalam asap rokok dapat merusak paru-paru dan mengganggu pernapasan."
+        penjelasan: "Nikotin merupakan zat adiktif dalam rokok yang dapat menyebabkan ketergantungan."
     },
     {
         tanya: "Apa yang dimaksud dengan perokok pasif?",
         pilihan: [
-            "Orang yang tidak pernah keluar rumah",
             "Orang yang menghirup asap rokok dari orang lain",
-            "Orang yang sedang berolahraga",
-            "Orang yang sedang tidur"
-        ],
-        benar: 1,
-        penjelasan: "Perokok pasif adalah orang yang menghirup asap rokok dari orang yang sedang merokok."
-    },
-    {
-        tanya: "Mengapa anak-anak harus menjauhi rokok?",
-        pilihan: [
-            "Karena rokok dapat mengganggu kesehatan dan pertumbuhan",
-            "Karena rokok membuat anak cepat tinggi",
-            "Karena rokok membuat tubuh lebih kuat",
-            "Karena rokok membuat anak lebih pintar"
+            "Orang yang menjual rokok",
+            "Orang yang membuat rokok",
+            "Orang yang berhenti merokok"
         ],
         benar: 0,
-        penjelasan: "Rokok mengandung zat berbahaya yang dapat mengganggu kesehatan dan perkembangan anak."
+        penjelasan: "Perokok pasif adalah orang yang tidak merokok, tetapi ikut menghirup asap rokok dari orang yang sedang merokok."
     },
     {
-        tanya: "Apa yang sebaiknya dilakukan jika ada orang menawarkan rokok kepada kita?",
+        tanya: "Apa akibat asap rokok terhadap paru-paru?",
+        pilihan: [
+            "Membuat paru-paru semakin kuat",
+            "Membersihkan paru-paru",
+            "Dapat merusak paru-paru dan mengganggu pernapasan",
+            "Membuat pernapasan selalu sehat"
+        ],
+        benar: 2,
+        penjelasan: "Zat berbahaya dalam asap rokok dapat merusak paru-paru dan mengganggu sistem pernapasan."
+    },
+    {
+        tanya: "Merokok dapat menyebabkan gangguan pada mulut dan tenggorokan, bahkan meningkatkan risiko ...",
+        pilihan: [
+            "Kanker tenggorokan",
+            "Patah tulang",
+            "Rabun jauh",
+            "Sakit telinga"
+        ],
+        benar: 0,
+        penjelasan: "Asap rokok dapat merusak jaringan mulut dan tenggorokan serta meningkatkan risiko kanker."
+    },
+    {
+        tanya: "Apa akibat berbahaya yang dapat terjadi jika seseorang terus-menerus merokok?",
+        pilihan: [
+            "Tubuh menjadi semakin kuat",
+            "Terhindar dari penyakit",
+            "Paru-paru menjadi lebih sehat",
+            "Mengalami penyakit serius hingga meninggal dunia"
+        ],
+        benar: 3,
+        penjelasan: "Merokok dapat menyebabkan penyakit serius, seperti penyakit jantung dan kanker, serta meningkatkan risiko kematian."
+    },
+    {
+        tanya: "Apa yang sebaiknya dilakukan jika ada teman yang menawarkan rokok kepada kita?",
         pilihan: [
             "Menerimanya agar tidak mengecewakan",
             "Mencobanya sedikit saja",
-            "Menolak dengan sopan dan menjauhinya",
+            "Menolak dengan tegas dan menjauhinya",
             "Menyimpannya untuk nanti"
         ],
         benar: 2,
-        penjelasan: "Kita harus berani menolak rokok dan memilih kegiatan yang sehat."
-    },
-    {
-        tanya: "Apakah asap rokok dapat membahayakan orang di sekitar perokok?",
-        pilihan: [
-            "Tidak, asap rokok hanya berdampak pada perokok",
-            "Ya, asap rokok juga dapat membahayakan orang lain",
-            "Tidak, asap rokok hanya seperti udara biasa",
-            "Ya, tetapi hanya saat malam hari"
-        ],
-        benar: 1,
-        penjelasan: "Asap rokok dapat membahayakan orang lain yang ikut menghirupnya."
-    },
-    {
-        tanya: "Zat dalam rokok yang dapat menyebabkan ketergantungan adalah ...",
-        pilihan: ["Protein", "Kalsium", "Nikotin", "Vitamin C"],
-        benar: 2,
-        penjelasan: "Nikotin merupakan zat adiktif dalam rokok yang dapat menyebabkan ketergantungan."
-    },
-    {
-        tanya: "Kegiatan manakah yang lebih baik daripada merokok?",
-        pilihan: [
-            "Berolahraga dan bermain bersama teman",
-            "Mencoba rokok bersama teman",
-            "Menghirup asap rokok",
-            "Membeli rokok"
-        ],
-        benar: 0,
-        penjelasan: "Berolahraga dan melakukan kegiatan positif membantu menjaga tubuh tetap sehat."
-    },
-    {
-        tanya: "Apa pesan utama dari materi bahaya rokok?",
-        pilihan: [
-            "Rokok boleh dicoba sekali saja",
-            "Rokok membuat semua orang sehat",
-            "Kita harus menjauhi rokok demi kesehatan",
-            "Asap rokok baik untuk pernapasan"
-        ],
-        benar: 2,
-        penjelasan: "Menjauhi rokok merupakan salah satu cara menjaga kesehatan diri dan orang lain."
+        penjelasan: "Kita harus berani menolak rokok dan memilih kegiatan yang sehat demi menjaga kesehatan."
     }
 ];
 
@@ -674,13 +722,15 @@ let sudahMenjawab = false;
 function tampilkanSoal() {
     sudahMenjawab = false;
 
+    hentikanSuaraKuis();
+
     const data = soal[nomor];
 
     document.getElementById("nomorSoal").textContent =
         "Soal " + (nomor + 1) + " dari " + soal.length;
 
     document.getElementById("nilaiSementara").textContent =
-        "Nilai: " + skor;
+        "Nilai: " + Math.round((skor / soal.length) * 100);
 
     document.getElementById("labelSoal").textContent =
         "PERTANYAAN " + (nomor + 1);
@@ -712,12 +762,21 @@ function tampilkanSoal() {
 
     document.getElementById("btnLanjut").textContent =
         nomor === soal.length - 1 ? "Lihat Hasil 🏆" : "Soal Berikutnya →";
+
+    /* OTOMATIS MEMUTAR SUARA SOAL */
+    setTimeout(function() {
+        if (!sudahMenjawab) {
+            bacakanSoal();
+        }
+    }, 500);
 }
 
-function periksaJawaban(pilihanDipilih) {
+async function periksaJawaban(pilihanDipilih) {
     if (sudahMenjawab) return;
 
     sudahMenjawab = true;
+
+    hentikanSuaraKuis();
 
     const data = soal[nomor];
     const semuaTombol = document.querySelectorAll("#pilihan button");
@@ -738,33 +797,35 @@ function periksaJawaban(pilihanDipilih) {
     hasil.style.display = "block";
 
     if (pilihanDipilih === data.benar) {
-        skor += 10;
-
-        suaraBenar();
+        skor++;
 
         hasil.className = "hasil-jawaban hasil-benar";
         hasil.innerHTML =
-            "🎉 HORE! JAWABAN KAMU BENAR!<br>" + data.penjelasan;
+            "🎉 HORE! KAMU HEBAT!<br>" + data.penjelasan;
+
+        await suaraBenar();
 
     } else {
-        suaraSalah();
-
         hasil.className = "hasil-jawaban hasil-salah";
         hasil.innerHTML =
-            "🌻 YUK, JANGAN MENYERAH!<br>" +
+            "🌻 UPS! SALAH, JANGAN MENYERAH!<br>" +
             "Jawaban yang benar adalah: " +
             data.pilihan[data.benar] +
             ".<br>" + data.penjelasan;
+
+        await suaraSalah();
     }
 
     document.getElementById("nilaiSementara").textContent =
-        "Nilai: " + skor;
+        "Nilai: " + Math.round((skor / soal.length) * 100);
 
     document.getElementById("btnLanjut").disabled = false;
 }
 
 function lanjutSoal() {
     if (!sudahMenjawab) return;
+
+    hentikanSuaraKuis();
 
     if (nomor < soal.length - 1) {
         nomor++;
@@ -774,27 +835,29 @@ function lanjutSoal() {
     }
 }
 
-function tampilkanHasil() {
+async function tampilkanHasil() {
+    hentikanSuaraKuis();
     matikanMusik();
 
     document.getElementById("halamanKuis").style.display = "none";
     document.getElementById("halamanHasil").style.display = "block";
 
-    const jumlahBenar = skor / 10;
+    const jumlahBenar = skor;
     const jumlahSalah = soal.length - jumlahBenar;
+    const nilaiAkhir = Math.round((skor / soal.length) * 100);
 
-    document.getElementById("nilaiAkhir").textContent = skor;
+    document.getElementById("nilaiAkhir").textContent = nilaiAkhir;
     document.getElementById("jumlahBenar").textContent = jumlahBenar;
     document.getElementById("jumlahSalah").textContent = jumlahSalah;
 
-    if (skor >= 80) {
+    if (nilaiAkhir >= 80) {
         document.getElementById("emojiHasil").textContent = "🏆🎉";
         document.getElementById("judulHasil").textContent =
             "HORE! KAMU HEBAT!";
         document.getElementById("pesanHasil").textContent =
             "Kamu sudah memahami banyak hal tentang bahaya rokok. Terus pertahankan pengetahuanmu dan jadilah anak yang sehat serta berani menjauhi rokok!";
 
-    } else if (skor >= 50) {
+    } else if (nilaiAkhir >= 50) {
         document.getElementById("emojiHasil").textContent = "😊🌟";
         document.getElementById("judulHasil").textContent =
             "BAGUS! TERUS BELAJAR!";
@@ -809,15 +872,12 @@ function tampilkanHasil() {
             "Tidak apa-apa, kamu masih bisa belajar lagi. Ayo ulangi kuis dan pelajari kembali materi bahaya rokok!";
     }
 
-    suaraSelesai();
+    await suaraSelesai();
 }
 
 function ulangKuis() {
     matikanMusik();
-
-    if ("speechSynthesis" in window) {
-        window.speechSynthesis.cancel();
-    }
+    hentikanSuaraKuis();
 
     nomor = 0;
     skor = 0;
@@ -835,4 +895,3 @@ tampilkanSoal();
 
 </body>
 </html>
-```
